@@ -54,8 +54,9 @@ export default function ExperiencePage() {
       <section className={styles.hero}>
         <h1>How I Got Here</h1>
         <p className={styles.subtitle}>
-          I didn&rsquo;t set out to become a data and AI person — I was just curious about how the
-          business actually worked, and that curiosity never really stopped.
+          I didn&rsquo;t set out to become a data and AI person — I started in sales at a complex
+          manufacturing business, and I was just curious how the place actually worked. That
+          curiosity never really stopped.
         </p>
       </section>
 
