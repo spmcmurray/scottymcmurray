@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import styles from './experience.module.css'
 import { LineIcon } from '@/components/Icons'
+import SemanticLayerDemo from '@/components/SemanticLayerDemo'
 
 export const metadata: Metadata = {
   title: 'Experience - Scott McMurray',
@@ -88,6 +89,16 @@ export default function ExperiencePage() {
           connected through MCP, uses that semantic layer to answer complex business questions
           directly, in plain language, for every department in the company.
         </p>
+      </section>
+
+      <section className={styles.story} data-rise>
+        <h2>See It In Action</h2>
+        <p>
+          Here&rsquo;s a simplified version of how it actually works. Pick a question below and watch
+          it resolve the same way the real platform does: context first, then the right metric, then
+          an answer.
+        </p>
+        <SemanticLayerDemo />
       </section>
 
       <section className={styles.story} data-rise>
