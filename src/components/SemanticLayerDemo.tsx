@@ -1,10 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import styles from './SemanticLayerDemo.module.css'
+import { LineIcon, type LineIconName } from '@/components/Icons'
 
 type DemoQuestion = {
   department: string
+  icon: LineIconName
   question: string
   context: string
   semantic: string
@@ -14,6 +17,7 @@ type DemoQuestion = {
 const questions: DemoQuestion[] = [
   {
     department: 'Sales',
+    icon: 'target',
     question: "What's our win rate on quotes over $50k this quarter?",
     context:
       '"Win rate" means won ÷ (won + lost), not won ÷ everything touched, so stalled quotes don’t quietly drag the number down.',
@@ -22,6 +26,7 @@ const questions: DemoQuestion[] = [
   },
   {
     department: 'Operations',
+    icon: 'clipboard',
     question: 'Which product line has the worst on-time delivery this month?',
     context:
       '"On-time" means delivered inside the customer’s requested window, not just shipped on schedule.',
@@ -30,6 +35,7 @@ const questions: DemoQuestion[] = [
   },
   {
     department: 'Finance',
+    icon: 'chart',
     question: "What's our gross margin trend by region this year?",
     context:
       '"Gross margin" is (Revenue − COGS) ÷ Revenue, computed at the invoice line, not estimated at the order level.',
@@ -38,6 +44,7 @@ const questions: DemoQuestion[] = [
   },
   {
     department: 'HR',
+    icon: 'person',
     question: 'How is retention looking for employees hired in the last 2 years?',
     context: '"Retention" is still-employed ÷ hired-in-window, excluding seasonal and temp roles.',
     semantic: 'Pulls HR.RetentionRate, with Hire Date Window = last 24 months.',
@@ -45,53 +52,154 @@ const questions: DemoQuestion[] = [
   },
 ]
 
+const stepLabels = ['Context Layer', 'Semantic Layer', 'Answer'] as const
+const STEP_DURATION = 2400
+
+const easeOutExpo = [0.16, 1, 0.3, 1] as const
+
+function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d={direction === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export default function SemanticLayerDemo() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const [revealStep, setRevealStep] = useState(0)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [step, setStep] = useState(0)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   useEffect(() => {
-    if (activeIndex === null) return
-    setRevealStep(0)
-    const timers = [1, 2, 3].map((step) => setTimeout(() => setRevealStep(step), step * 650))
-    return () => timers.forEach(clearTimeout)
+    if (step >= stepLabels.length - 1) return
+    const timer = setTimeout(() => setStep((s) => s + 1), STEP_DURATION)
+    return () => clearTimeout(timer)
+  }, [step, activeIndex])
+
+  useEffect(() => {
+    cardRefs.current[activeIndex]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    })
   }, [activeIndex])
 
-  const active = activeIndex === null ? null : questions[activeIndex]
+  const selectQuestion = (index: number) => {
+    setActiveIndex(index)
+    setStep(0)
+  }
+
+  const active = questions[activeIndex]
+  const stepText = [active.context, active.semantic, active.answer][step]
 
   return (
     <div className={styles.demo}>
-      <div className={styles.questionRow}>
+      <div className={styles.carouselRow}>
+        <button
+          type="button"
+          className={styles.arrow}
+          onClick={() => selectQuestion((activeIndex - 1 + questions.length) % questions.length)}
+          aria-label="Previous question"
+        >
+          <ChevronIcon direction="left" />
+        </button>
+
+        <div className={styles.carousel} ref={trackRef}>
+          {questions.map((q, index) => (
+            <motion.button
+              key={q.question}
+              ref={(el) => {
+                cardRefs.current[index] = el
+              }}
+              type="button"
+              className={`${styles.card} ${index === activeIndex ? styles.cardActive : ''}`}
+              onClick={() => selectQuestion(index)}
+              whileTap={{ scale: 0.96 }}
+              animate={{ scale: index === activeIndex ? 1 : 0.94, opacity: index === activeIndex ? 1 : 0.6 }}
+              transition={{ duration: 0.4, ease: easeOutExpo }}
+            >
+              <span className={styles.cardIcon}>
+                <LineIcon name={q.icon} />
+              </span>
+              <span className={styles.chipDept}>{q.department}</span>
+              <span className={styles.cardQuestion}>{q.question}</span>
+            </motion.button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className={styles.arrow}
+          onClick={() => selectQuestion((activeIndex + 1) % questions.length)}
+          aria-label="Next question"
+        >
+          <ChevronIcon direction="right" />
+        </button>
+      </div>
+
+      <div className={styles.dots}>
         {questions.map((q, index) => (
           <button
             key={q.question}
             type="button"
-            className={`${styles.questionChip} ${activeIndex === index ? styles.active : ''}`}
-            onClick={() => setActiveIndex(index)}
-          >
-            <span className={styles.chipDept}>{q.department}</span>
-            {q.question}
-          </button>
+            className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ''}`}
+            onClick={() => selectQuestion(index)}
+            aria-label={`Show the ${q.department} question`}
+          />
         ))}
       </div>
 
-      {active ? (
-        <div className={styles.steps}>
-          <div className={`${styles.step} ${revealStep >= 1 ? styles.stepIn : ''}`}>
-            <span className={styles.stepLabel}>Context Layer</span>
-            <p>{active.context}</p>
-          </div>
-          <div className={`${styles.step} ${revealStep >= 2 ? styles.stepIn : ''}`}>
-            <span className={styles.stepLabel}>Semantic Layer</span>
-            <p>{active.semantic}</p>
-          </div>
-          <div className={`${styles.step} ${styles.stepAnswer} ${revealStep >= 3 ? styles.stepIn : ''}`}>
-            <span className={styles.stepLabel}>Answer</span>
-            <p>{active.answer}</p>
-          </div>
+      <div className={styles.panelWrap}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${activeIndex}-${step}`}
+            className={`${styles.panel} ${step === stepLabels.length - 1 ? styles.panelAnswer : ''}`}
+            initial={{ opacity: 0, x: 48, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -48, scale: 0.96 }}
+            transition={{ duration: 0.55, ease: easeOutExpo }}
+          >
+            <span className={styles.stepLabel}>{stepLabels[step]}</span>
+            <p>{stepText}</p>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className={styles.stepDots}>
+          {stepLabels.map((label, index) => (
+            <button
+              key={label}
+              type="button"
+              className={styles.stepDotTrack}
+              onClick={() => setStep(index)}
+              aria-label={`Jump to ${label}`}
+            >
+              <span className={styles.stepDotFill}>
+                {index === step && (
+                  <motion.span
+                    key={`${activeIndex}-${step}-progress`}
+                    className={styles.stepDotProgress}
+                    initial={{ width: '0%' }}
+                    animate={{ width: '100%' }}
+                    transition={{
+                      duration: step === stepLabels.length - 1 ? 0.3 : STEP_DURATION / 1000,
+                      ease: 'linear',
+                    }}
+                  />
+                )}
+                {index < step && <span className={styles.stepDotDone} />}
+              </span>
+            </button>
+          ))}
         </div>
-      ) : (
-        <p className={styles.placeholder}>Pick a question above to watch it resolve.</p>
-      )}
+      </div>
 
       <p className={styles.disclaimer}>Simplified for illustration. Not real company data.</p>
     </div>
