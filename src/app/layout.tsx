@@ -19,6 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://scottymcmurray.com'),
   title: 'Scott McMurray - App Developer',
   description: 'Simple apps for a simpler life. Designed by Scott McMurray in Ohio. iOS apps and games for fitness, golf, and fun.',
   keywords: ['Scott McMurray', 'Scotty McMurray', 'app developer', 'Ohio developer', 'TENFOLD', 'RADICAL RUSH', 'workout app', 'iOS games'],
@@ -44,6 +45,25 @@ export const metadata: Metadata = {
   },
 }
 
+const personStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Scott McMurray',
+  url: 'https://scottymcmurray.com',
+  sameAs: ['https://www.linkedin.com/in/scottymcmurray/', 'https://github.com/spmcmurray'],
+  jobTitle: 'App Developer & Data/AI Consultant',
+  knowsAbout: [
+    'Business Intelligence',
+    'AI Adoption',
+    'Power BI',
+    'Microsoft Fabric',
+    'Agentic AI',
+    'iOS App Development',
+  ],
+  description:
+    'Ohio-based app developer and data/AI consultant. Builds independent iOS and web apps, and helps complex manufacturing businesses turn scattered data into production BI and AI systems.',
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -52,6 +72,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }}
+        />
         <Motion />
         <SiteChrome>{children}</SiteChrome>
       </body>
