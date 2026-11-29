@@ -5,7 +5,7 @@ import { LineIcon } from '@/components/Icons'
 export const metadata: Metadata = {
   title: 'Experience - Scott McMurray',
   description:
-    'How a sales background turned into building BI and agentic AI platforms inside complex manufacturing operations — in my own words.',
+    'How a sales background turned into building BI and agentic AI platforms inside complex manufacturing operations, in my own words.',
   keywords: [
     'Scott McMurray',
     'business intelligence',
@@ -54,9 +54,9 @@ export default function ExperiencePage() {
       <section className={styles.hero}>
         <h1>How I Got Here</h1>
         <p className={styles.subtitle}>
-          I didn&rsquo;t set out to become a data and AI person — I started in sales at a complex
-          manufacturing business, and I was just curious how the place actually worked. That
-          curiosity never really stopped.
+          I didn&rsquo;t set out to become a data and AI person. I started in sales at a complex
+          manufacturing business, and I was just curious how it all worked. That curiosity never
+          really stopped.
         </p>
       </section>
 
@@ -64,7 +64,7 @@ export default function ExperiencePage() {
         <h2>From Sales to Systems</h2>
         <p>
           I got into data and AI because I was naturally curious about how the business worked and
-          what actually made it successful — not because it was part of some plan. That curiosity
+          what actually made it successful, not because it was part of some plan. That curiosity
           turned into self-study: I picked up Power BI, Microsoft Fabric, and SQL Server Management
           Studio on my own time. Eventually I enrolled in a one-year graduate certificate program in
           Data Analytics at Youngstown State University, where I learned database management, data
@@ -81,7 +81,7 @@ export default function ExperiencePage() {
         <h2>What I&rsquo;m Building Now</h2>
         <p>
           The project I&rsquo;m proudest of is an agentic analytics platform I built from the ground
-          up. I designed a semantic layer for each department and focus area in the company — reusable
+          up. I designed a semantic layer for each department and focus area in the company: reusable
           metrics and measures that mean the same thing no matter who&rsquo;s asking the question. On
           top of that sits a context layer that explains how the business actually operates: our
           terms, our best practices, the way we do things day to day. An AI agent, built on Claude and
@@ -94,10 +94,10 @@ export default function ExperiencePage() {
         <h2>Why Sales and Data Together Works</h2>
         <p>
           I serve every department in the company now, and I think my years in sales are a big part
-          of why that works. Sales gave me real exposure to how the business operates — not just the
+          of why that works. Sales gave me real exposure to how the business operates, not just the
           data about it, but the manufacturing side of it too. That means I can sit down with the data
           engineering team and speak their technical language, then turn around and translate that
-          for business users — and take a business requirement and break it down into something
+          for business users, and take a business requirement and break it down into something
           engineering can actually act on.
         </p>
         <p>
@@ -110,7 +110,7 @@ export default function ExperiencePage() {
         <h2>Why I Do This</h2>
         <p>
           What keeps me doing this is the creativity of it, and the satisfaction of building something
-          that didn&rsquo;t exist before — something that adds real value. Some days that&rsquo;s a
+          that didn&rsquo;t exist before, something that adds real value. Some days that&rsquo;s a
           report or an interactive dashboard. Some days it&rsquo;s a web app. Some days it&rsquo;s an
           entire agentic analytics platform. I like figuring things out, even when I haven&rsquo;t done
           it before.
@@ -131,7 +131,7 @@ export default function ExperiencePage() {
         </div>
         <p className={styles.footnote}>
           Earlier: Marketing Coordinator (promoted from Intern), ERP software implementation (SYSPRO,
-          Acumatica) — April 2015 – September 2016
+          Acumatica), April 2015 – September 2016
         </p>
         <p className={styles.footnote}>
           B.S. Business Administration &amp; Marketing and a Graduate Certificate in Data Analytics,

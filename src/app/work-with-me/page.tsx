@@ -74,7 +74,7 @@ export default function WorkWithMePage() {
               <h3><LineIcon name="zap" /> Custom Applications</h3>
               <p>
                 Tailored software solutions that streamline your operations and engage customers. 
-                From inventory management to customer portals—built exactly for your needs.
+                From inventory management to customer portals, built exactly for your needs.
               </p>
             </div>
             <div className={styles.serviceCard} data-lift>
