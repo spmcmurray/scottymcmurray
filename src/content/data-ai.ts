@@ -30,7 +30,7 @@ export const layers = {
     },
     {
       title: 'AI agent',
-      body: 'Built on Claude and connected through MCP. It reads the context, picks the right metric, and answers in plain language, showing the measure it used.',
+      body: 'It reads the context, picks the right metric from the semantic layer, and answers in plain language, showing the measure it used.',
     },
   ],
 } as const
@@ -46,7 +46,7 @@ export const background = {
     },
     {
       title: 'Then data',
-      body: 'I taught myself Power BI, Fabric and SQL, then earned a graduate certificate in Data Analytics. That became a BI Analyst role, and then BI Lead.',
+      body: 'I taught myself BI tools, data modeling and SQL, then earned a graduate certificate in Data Analytics. That became a BI Analyst role, and then BI Lead.',
     },
     {
       title: 'Both languages',
@@ -63,14 +63,15 @@ export const background = {
 } as const
 
 export const tools = [
-  'Power BI',
-  'Microsoft Fabric',
-  'SQL Server',
-  'DAX and star schemas',
-  'Azure Machine Learning',
+  'BI and dashboards',
+  'Data modeling',
+  'SQL',
+  'Semantic layers',
+  'Data warehouses',
   'Python',
-  'Claude and MCP',
-  'OpenAI and Anthropic APIs',
+  'Machine learning',
+  'LLM APIs',
+  'AI agents',
 ] as const
 
 export const guide = {
