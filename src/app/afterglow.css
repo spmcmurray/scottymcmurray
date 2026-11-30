@@ -1741,6 +1741,14 @@ a.ag-tag:hover,
   color: rgba(255, 255, 255, 0.68);
 }
 
+.ag .chips-label {
+  margin: 48px 0 0;
+}
+
+.ag .chips-label + .chips {
+  margin-top: 16px;
+}
+
 .ag .edu {
   margin: 18px 0 0;
   font-size: 14.5px;

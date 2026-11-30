@@ -20,8 +20,8 @@ const questions: DemoQuestion[] = [
     icon: 'target',
     question: "What's our win rate on quotes over $50k this quarter?",
     context:
-      '"Win rate" means won ÷ (won + lost), not won ÷ everything touched, so stalled quotes don’t quietly drag the number down.',
-    semantic: 'Pulls Sales.WinRate, filtered to Quote Value > $50,000, Quarter = current.',
+      '"Win rate" only counts quotes that were won or lost, so stalled quotes don’t quietly drag the number down.',
+    semantic: 'Sales win rate, quotes over $50,000, this quarter.',
     answer: '38% win rate on quotes over $50k this quarter, up from 31% last quarter.',
   },
   {
@@ -30,7 +30,7 @@ const questions: DemoQuestion[] = [
     question: 'Which warehouse has the worst on-time delivery this month?',
     context:
       '"On-time" means delivered inside the customer’s requested window, not just shipped on schedule.',
-    semantic: 'Pulls Operations.OnTimeDeliveryRate by Warehouse, Month = current.',
+    semantic: 'On-time delivery rate, by warehouse, this month.',
     answer: 'The Central warehouse, at 81% on-time, against a company average of 94%.',
   },
   {
@@ -38,16 +38,16 @@ const questions: DemoQuestion[] = [
     icon: 'chart',
     question: "What's our gross margin trend by region this year?",
     context:
-      '"Gross margin" is (Revenue − COGS) ÷ Revenue, computed at the invoice line, not estimated at the order level.',
-    semantic: 'Pulls Finance.GrossMarginPct by Region, trended by month for the current year.',
+      '"Gross margin" is what’s left of each sale after its cost, worked out on every invoice line, not estimated per order.',
+    semantic: 'Gross margin, by region, month by month this year.',
     answer: 'Up in the Northeast and Midwest. Down two points in the Southeast, mostly from higher freight costs.',
   },
   {
     department: 'HR',
     icon: 'person',
     question: 'How is retention looking for employees hired in the last 2 years?',
-    context: '"Retention" is still-employed ÷ hired-in-window, excluding seasonal and temp roles.',
-    semantic: 'Pulls HR.RetentionRate, with Hire Date Window = last 24 months.',
+    context: '"Retention" means people still here out of everyone hired in that window, leaving out seasonal and temp roles.',
+    semantic: 'Employee retention, people hired in the last 24 months.',
     answer: '86% retention for that cohort, 4 points above the 3-year average.',
   },
 ]
@@ -84,8 +84,8 @@ export default function SemanticLayerDemo() {
 
   const active = questions[activeIndex]
   const steps = [
-    { label: 'Context Layer', text: active.context },
-    { label: 'Semantic Layer', text: active.semantic },
+    { label: 'What it knows about your business', text: active.context },
+    { label: 'Which number it used', text: active.semantic },
     { label: 'Answer', text: active.answer, isAnswer: true },
   ]
 

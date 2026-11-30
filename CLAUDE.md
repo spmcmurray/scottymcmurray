@@ -13,6 +13,16 @@ Two tracks, forked from the homepage:
 
 `/experience`, `/work-with-me` and `/landing` are retired and redirect in the browser (`src/components/Redirect.tsx`).
 
+## Audience and positioning
+
+- The reader to write for is a non-technical business owner or leader: someone who would bring
+  this work in, not someone who would build it themselves with AI. Lead with outcomes in plain
+  language (what they can ask, what they get back, why they can trust it). Explain a technical
+  term in a few words or leave it out; tool names and architecture detail stay secondary (tool
+  chips, the guide).
+- This sets tone only. It does not override the no-soliciting rule below: show the work, don't
+  pitch it.
+
 ## Design rules
 
 - **No borders on cards.** Cards get their visual separation from the page background purely

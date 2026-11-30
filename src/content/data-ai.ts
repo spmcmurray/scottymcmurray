@@ -12,25 +12,28 @@ export const dataIntro = {
 
 export const demoPlate = {
   title: 'Try it',
-  body: 'Pick a question. It resolves the same way the real platform does: context first, then the right metric, then the answer.',
+  body: 'Pick a question. It works the same way the real platform does: first what it knows about your business, then which number to use, then the answer.',
 } as const
 
 export const layers = {
   eyebrow: 'How it works',
-  titleLead: 'Three layers,',
-  titleEmphasis: 'one answer.',
+  titleLead: 'Three pieces,',
+  titleEmphasis: 'one answer you can check.',
   columns: [
     {
-      title: 'Context layer',
-      body: 'Explains how the business actually runs: its terms, its rules, and the way things get done day to day. So "win rate" means what your team means by it.',
+      label: 'Context layer',
+      title: 'It learns how your business talks',
+      body: 'Your terms, your rules, and the way things actually get done. So "win rate" means what your team means by it.',
     },
     {
-      title: 'Semantic layer',
-      body: 'Reusable metrics for every department, defined once. The same question gets the same number, no matter who asks it.',
+      label: 'Semantic layer',
+      title: 'Every number defined once',
+      body: 'Each metric is set up one time, for every department. The same question gets the same number, no matter who asks.',
     },
     {
-      title: 'AI agent',
-      body: 'It reads the context, picks the right metric from the semantic layer, and answers in plain language, showing the measure it used.',
+      label: 'AI agent',
+      title: 'Plain-English answers, with its work shown',
+      body: 'Ask the way you would ask a colleague. You get a straight answer, plus the exact number it used, so you can check it.',
     },
   ],
 } as const
@@ -76,9 +79,9 @@ export const tools = [
 
 export const guide = {
   href: '/guides/ai-analyst-agent',
-  kicker: 'The guide',
+  kicker: 'For your technical team',
   title: 'Building an AI Analyst Agent',
-  body: 'A practical walkthrough of the same architecture: a governed semantic layer, a context layer, and an agent that shows the measure it used.',
+  body: 'A practical walkthrough of the same setup, written for the people who would build it.',
   cta: 'Read the guide',
 } as const
 
