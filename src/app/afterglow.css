@@ -32,6 +32,16 @@
   white-space: nowrap;
 }
 
+.wordmark.signature img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .wordmark.signature img { height: 38px; }
+}
+
 .wordmark .mk {
   width: 30px;
   height: 30px;
