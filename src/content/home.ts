@@ -24,40 +24,53 @@ export const doors = [
     key: 'apps',
     href: '/apps',
     title: 'Apps',
-    body: 'The consumer apps I’ve built and shipped, and custom iOS and web apps for businesses.',
+    body: 'Try the apps I’ve built, or get a custom iOS or web app made for your business.',
     cta: 'Explore apps',
   },
   {
     key: 'data',
     href: '/data-ai',
     title: 'Data & AI',
-    body: 'BI and AI systems built inside a complex manufacturing business, including an agentic analytics platform.',
+    body: 'See how a business can ask its own data a question in plain language, and get an answer it can trust.',
     cta: 'See the work',
   },
 ] as const
 
-export const highlights = [
-  {
-    title: 'Small on purpose',
-    body: 'One job per app',
-    icon: 'shield',
+/** Tiny example on the Data & AI door, taken from the semantic layer demo. */
+export const doorExample = {
+  question: 'Win rate on big quotes this quarter?',
+  answerStrong: '38%',
+  answerRest: ', up from 31%',
+} as const
+
+/** Homepage preview of the Apps track, shown below the doors. */
+export const appsPreview = {
+  eyebrow: 'Apps',
+  titleLead: 'Small apps that do one job well.',
+  titleEmphasis: 'And custom ones for your business.',
+  body: 'A ten-minute workout, a golf GPS and scorecard, and a reaction game, all designed and built by me. If your business needs an iOS or web app, I can build that too.',
+  primary: { label: 'See the apps', href: '/apps' },
+  secondary: { label: 'Get an app built', href: '/apps#custom' },
+} as const
+
+/** Homepage preview of the Data & AI track: a frozen frame of the demo. */
+export const dataPreview = {
+  eyebrow: 'Data & AI',
+  titleLead: 'Ask a business question.',
+  titleEmphasis: 'Get an answer you can trust.',
+  body: 'I build BI and AI systems that answer plain-language questions from a company’s own data. A context layer explains how the business works, a semantic layer defines the metrics, and an AI agent puts the two together.',
+  example: {
+    question: 'What’s our win rate on quotes over $50k this quarter?',
+    steps: [
+      { label: 'Context layer', text: '“Win rate” means won ÷ (won + lost), so stalled quotes don’t drag the number down.' },
+      { label: 'Semantic layer', text: 'Sales.WinRate, Quote Value > $50,000, Quarter = current.' },
+      { label: 'Answer', text: '38% win rate, up from 31% last quarter.', isAnswer: true },
+    ],
+    caption: 'Simplified example, not real company data.',
   },
-  {
-    title: 'iOS and web apps',
-    body: 'React Native, Expo, Next.js',
-    icon: 'phone',
-  },
-  {
-    title: 'Built with AI tools',
-    body: 'Claude, Cursor, Expo',
-    icon: 'spark',
-  },
-  {
-    title: 'Analytics with AI',
-    body: 'Analyst agents and semantic models',
-    icon: 'book',
-  },
-] as const
+  primary: { label: 'Try the demo', href: '/data-ai#demo' },
+  secondary: { label: 'Read the story', href: '/data-ai' },
+} as const
 
 export const about = {
   eyebrow: 'About Me',

@@ -1389,7 +1389,7 @@ a.ag-tag:hover,
 }
 
 .ag .door-icons,
-.ag .door-steps {
+.ag .door-qa {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1404,18 +1404,166 @@ a.ag-tag:hover,
   box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.6);
 }
 
-.ag .door-steps span {
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.012em;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(8, 10, 36, 0.55);
+/* A tiny question and answer, so the Data door shows a result, not a diagram. */
+.ag .door-qa {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.ag .door-steps i {
-  font-style: normal;
-  color: rgba(255, 255, 255, 0.8);
+.ag .door-qa span {
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 9px 14px;
+  border-radius: 16px;
+}
+
+.ag .door-qa .q {
+  background: rgba(8, 10, 36, 0.55);
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom-left-radius: 6px;
+}
+
+.ag .door-qa .a {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b0f3a;
+  border-bottom-right-radius: 6px;
+  margin-left: 28px;
+}
+
+.ag .door-qa .a b {
+  font-weight: 700;
+}
+
+/* ---------- homepage track previews ---------- */
+.ag .track {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.ag .track.flip .track-copy {
+  order: 2;
+}
+
+.ag .track h2 {
+  font-size: 52px;
+}
+
+.ag .track h2 em {
+  display: block;
+}
+
+.ag .track-body {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 22px 0 0;
+  max-width: 34em;
+}
+
+.ag .track-ctas {
+  justify-content: flex-start;
+}
+
+.ag .track-visual {
+  margin: 0;
+  min-height: 460px;
+}
+
+.ag .track-phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 48px 28px 0;
+  max-height: 520px;
+}
+
+.ag .track-phones .phone {
+  flex: 0 0 auto;
+  width: 30%;
+  max-width: 200px;
+  --r: 32px;
+  --b: 7px;
+}
+
+.ag .track-phones .tp1,
+.ag .track-phones .tp3 {
+  margin-top: 44px;
+}
+
+.ag .track-demo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+}
+
+.ag .track-demo > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ag .demo-q {
+  align-self: flex-start;
+  max-width: 90%;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 500;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border-bottom-left-radius: 6px;
+  background: rgba(8, 10, 36, 0.6);
+}
+
+.ag .demo-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ag .demo-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ag .demo-steps li.is-answer {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b0f3a;
+}
+
+.ag .demo-label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.ag .demo-text {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.ag .demo-steps li.is-answer .demo-text {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.ag .track-demo figcaption {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ---------- inner pages built on the .ag system (e.g. /apps) ---------- */
@@ -1461,6 +1609,12 @@ a.ag-tag:hover,
   .ag h1.page-title { font-size: clamp(40px, 5vw, 56px); max-width: none; }
 }
 
+@media (max-width: 1100px) {
+  .ag .track { grid-template-columns: 1fr; gap: 36px; }
+  .ag .track.flip .track-copy { order: 0; }
+  .ag .track h2 { font-size: clamp(36px, 5vw, 48px); }
+}
+
 @media (max-width: 900px) {
   .ag .doors { grid-template-columns: 1fr; max-width: 560px; }
 }
@@ -1473,6 +1627,13 @@ a.ag-tag:hover,
   .ag .door p { font-size: 15.5px; }
   .ag .door-icons img { width: 48px; height: 48px; border-radius: 12px; }
   .ag h1.page-title { font-size: 42px; }
+  .ag .track h2 { font-size: 34px; }
+  .ag .track-visual { min-height: 0; }
+  .ag .track-phones { gap: 10px; padding: 32px 14px 0; max-height: 380px; }
+  .ag .track-phones .phone { --r: 22px; --b: 5px; }
+  .ag .track-phones .tp1, .ag .track-phones .tp3 { margin-top: 28px; }
+  .ag .track-demo { padding: 24px; }
+  .ag .demo-q { font-size: 15.5px; }
 }
 
 #main:focus {
@@ -1698,7 +1859,10 @@ a.ag-tag:hover,
   .ag .mini span,
   .ag .tag,
   .ag .door,
-  .ag .chips span {
+  .ag .chips span,
+  .ag .door-qa span,
+  .ag .demo-q,
+  .ag .demo-steps li {
     border: 2px solid #fff;
   }
 

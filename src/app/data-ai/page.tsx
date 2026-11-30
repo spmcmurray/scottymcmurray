@@ -93,7 +93,7 @@ export default function DataAiPage() {
         </p>
       </section>
 
-      <section className={styles.story} data-rise>
+      <section className={styles.story} id="demo" data-rise>
         <h2>See It In Action</h2>
         <p>
           Here&rsquo;s a simplified version of how it actually works. Pick a question below and watch

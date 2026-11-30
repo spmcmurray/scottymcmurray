@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import SiteNav from '@/components/SiteNav'
 import Footer from '@/components/Footer'
-import { ArrowIcon, StrokeIcon } from '@/components/Icons'
-import { about, contactBand, doors, heroCopy, highlights } from '@/content/home'
-import { assets } from '@/content/apps'
+import PhoneShot from '@/components/PhoneShot'
+import { ArrowIcon } from '@/components/Icons'
+import { about, appsPreview, contactBand, dataPreview, doorExample, doors, heroCopy } from '@/content/home'
+import { assets, clubhouse, radicalRush, tenfold } from '@/content/apps'
 
 export const metadata: Metadata = {
   title: 'Scott McMurray - Simple Apps, Smarter Data',
@@ -55,12 +56,12 @@ function DoorVisual({ kind }: { kind: 'apps' | 'data' }) {
     )
   }
   return (
-    <span className="door-steps" aria-hidden="true">
-      <span>Context</span>
-      <i>→</i>
-      <span>Semantic</span>
-      <i>→</i>
-      <span>Answer</span>
+    <span className="door-qa" aria-hidden="true">
+      <span className="q">{doorExample.question}</span>
+      <span className="a">
+        <b>{doorExample.answerStrong}</b>
+        {doorExample.answerRest}
+      </span>
     </span>
   )
 }
@@ -94,18 +95,57 @@ export default function Home() {
             </nav>
           </section>
 
-          <section className="band" aria-label="Highlights">
-            <div className="points">
-              {highlights.map((item) => (
-                <div className="feat" key={item.title}>
-                  <StrokeIcon name={item.icon} />
-                  <div>
-                    <b>{item.title}</b>
-                    <span>{item.body}</span>
-                  </div>
-                </div>
-              ))}
+          <section className="sec track" aria-labelledby="apps-preview-title">
+            <div className="track-copy">
+              <p className="eyebrow">{appsPreview.eyebrow}</p>
+              <h2 id="apps-preview-title">
+                {appsPreview.titleLead} <em>{appsPreview.titleEmphasis}</em>
+              </h2>
+              <p className="track-body">{appsPreview.body}</p>
+              <div className="ctas track-ctas">
+                <Link className="pill white" href={appsPreview.primary.href}>
+                  {appsPreview.primary.label} <ArrowIcon />
+                </Link>
+                <Link className="pill glass" href={appsPreview.secondary.href}>
+                  {appsPreview.secondary.label}
+                </Link>
+              </div>
             </div>
+            <div className="plate track-visual track-phones" data-bg="tenfold">
+              <PhoneShot className="tp1" href={tenfold.href} src={assets.tenfoldHome} alt={`${tenfold.name} workout screen`} width={1170} height={2532} />
+              <PhoneShot className="tp2" href={clubhouse.href} src={assets.golfScore} alt={`${clubhouse.name} score entry over the hole map`} width={1170} height={2532} />
+              <PhoneShot className="tp3" href={radicalRush.href} src={assets.rrSwipe} alt={`${radicalRush.name} swipe up prompt`} width={1170} height={2532} />
+            </div>
+          </section>
+
+          <section className="sec track flip" aria-labelledby="data-preview-title">
+            <div className="track-copy">
+              <p className="eyebrow">{dataPreview.eyebrow}</p>
+              <h2 id="data-preview-title">
+                {dataPreview.titleLead} <em>{dataPreview.titleEmphasis}</em>
+              </h2>
+              <p className="track-body">{dataPreview.body}</p>
+              <div className="ctas track-ctas">
+                <Link className="pill white" href={dataPreview.primary.href}>
+                  {dataPreview.primary.label} <ArrowIcon />
+                </Link>
+                <Link className="pill glass" href={dataPreview.secondary.href}>
+                  {dataPreview.secondary.label}
+                </Link>
+              </div>
+            </div>
+            <figure className="plate track-visual track-demo" data-bg="nexus">
+              <p className="demo-q">{dataPreview.example.question}</p>
+              <ol className="demo-steps">
+                {dataPreview.example.steps.map((step) => (
+                  <li key={step.label} className={'isAnswer' in step ? 'is-answer' : undefined}>
+                    <span className="demo-label">{step.label}</span>
+                    <span className="demo-text">{step.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <figcaption>{dataPreview.example.caption}</figcaption>
+            </figure>
           </section>
 
           <section className="sec" id="about" aria-labelledby="about-title">
