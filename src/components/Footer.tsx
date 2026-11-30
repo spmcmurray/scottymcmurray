@@ -44,9 +44,8 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.grid}>
         <div className={styles.brand}>
-          <Link href="/" className="wordmark">
-            <span className="mk" aria-hidden="true">SM</span>
-            <span>Scott McMurray</span>
+          <Link href="/" className="wordmark signature" aria-label="Scott McMurray, home">
+            <img src="/signature.png" alt="Scott McMurray" width={534} height={144} loading="lazy" />
           </Link>
           <p>Simple apps. Smarter data.</p>
         </div>
