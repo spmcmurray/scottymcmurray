@@ -1,18 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PhoneShot from '@/components/PhoneShot'
-import { ArrowIcon } from '@/components/Icons'
-import { appsIntro, assets, clubhouse, customApps, radicalRush, tenfold } from '@/content/apps'
+import { appsIntro, assets, clubhouse, howIBuild, radicalRush, tenfold } from '@/content/apps'
 import { ogImage } from '@/content/og'
 
 export const metadata: Metadata = {
   title: 'Apps - Scott McMurray',
   description:
-    'Consumer apps built and shipped by Scott McMurray (TENFOLD, Clubhouse Golf, RADICAL RUSH), and custom iOS and web apps for businesses.',
+    'Consumer apps built and shipped by Scott McMurray: TENFOLD, Clubhouse Golf and RADICAL RUSH.',
   keywords: [
     'Scott McMurray',
     'iOS apps',
-    'custom app development',
     'React Native developer',
     'Ohio app developer',
     'TENFOLD',
@@ -21,7 +19,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Apps - Scott McMurray',
-    description: 'Consumer apps I’ve built and shipped, and custom iOS and web apps for businesses.',
+    description: 'Consumer apps I’ve built and shipped: a workout, a golf GPS and scorecard, and a reaction game.',
     type: 'website',
     locale: 'en_US',
     images: [ogImage],
@@ -154,19 +152,19 @@ export default function AppsPage() {
         </div>
       </section>
 
-      <section className="sec custom" id="custom" aria-labelledby="custom-title">
+      <section className="sec" id="how" aria-labelledby="how-title">
         <div className="sec-h">
           <div>
-            <p className="eyebrow">{customApps.eyebrow}</p>
-            <h2 id="custom-title">
-              {customApps.titleLead}
+            <p className="eyebrow">{howIBuild.eyebrow}</p>
+            <h2 id="how-title">
+              {howIBuild.titleLead}
               <br />
-              <em>{customApps.titleEmphasis}</em>
+              <em>{howIBuild.titleEmphasis}</em>
             </h2>
           </div>
         </div>
         <div className="three">
-          {customApps.columns.map((column) => (
+          {howIBuild.columns.map((column) => (
             <div key={column.title}>
               <h3>{column.title}</h3>
               <p>{column.body}</p>
@@ -174,14 +172,9 @@ export default function AppsPage() {
           ))}
         </div>
         <div className="chips" aria-label="Tools I build with">
-          {customApps.tools.map((tool) => (
+          {howIBuild.tools.map((tool) => (
             <span key={tool}>{tool}</span>
           ))}
-        </div>
-        <div className="ctas custom-cta">
-          <a className="pill white" href={customApps.cta.href}>
-            {customApps.cta.label} <ArrowIcon />
-          </a>
         </div>
       </section>
     </div>

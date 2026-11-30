@@ -11,11 +11,10 @@ import { ogImage } from '@/content/og'
 export const metadata: Metadata = {
   title: 'Scott McMurray - Simple Apps, Smarter Data',
   description:
-    'Designed by Scott McMurray in Ohio. Consumer apps, custom apps for businesses, and BI and AI systems that help companies get answers from their own data.',
+    'Designed by Scott McMurray in Ohio. Consumer apps, and BI and AI systems that help companies get answers from their own data.',
   keywords: [
     'Scott McMurray',
     'app developer',
-    'custom app development',
     'Ohio developer',
     'business intelligence',
     'AI analyst agent',
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Scott McMurray - Simple Apps, Smarter Data',
-    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
+    description: 'Consumer apps, and BI and AI systems built by Scott McMurray in Ohio.',
     type: 'website',
     locale: 'en_US',
     images: [ogImage],
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Scott McMurray - Simple Apps, Smarter Data',
-    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
+    description: 'Consumer apps, and BI and AI systems built by Scott McMurray in Ohio.',
     images: [ogImage.url],
   },
   alternates: {
@@ -99,9 +98,6 @@ export default function Home() {
               <div className="ctas track-ctas">
                 <Link className="pill white" href={appsPreview.primary.href}>
                   {appsPreview.primary.label} <ArrowIcon />
-                </Link>
-                <Link className="pill glass" href={appsPreview.secondary.href}>
-                  {appsPreview.secondary.label}
                 </Link>
               </div>
             </div>

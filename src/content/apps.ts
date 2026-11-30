@@ -35,26 +35,25 @@ export const radicalRush = {
   pills: ['Classic and Zen modes', 'Game Center leaderboards', 'Haptics'],
 } as const
 
-export const customApps = {
-  eyebrow: 'For businesses',
-  titleLead: 'Need an app built?',
-  titleEmphasis: 'I build custom iOS and web apps for businesses.',
+export const howIBuild = {
+  eyebrow: 'How I build',
+  titleLead: 'Small, focused, shipped.',
+  titleEmphasis: 'From the first sketch to the App Store.',
   columns: [
     {
-      title: 'What I build',
-      body: 'Customer-facing iOS apps, internal tools your team uses every day, and web apps that replace a spreadsheet someone has outgrown.',
+      title: 'Start with a person',
+      body: 'Every app starts with who it’s for and what they do today without it. If I can’t say that in a sentence, I don’t build it.',
     },
     {
-      title: 'How it works',
-      body: 'We start with who it’s for and what they do today without it. Then I build a working version fast, put it in your hands, and iterate from there.',
+      title: 'Ship early',
+      body: 'I get a working version on my own phone fast, use it every day, and let that decide what comes next.',
     },
     {
-      title: 'Why me',
-      body: 'I ship my own apps end to end: design, code, App Store submission, and updates after launch. The person who scopes it is the person who builds it.',
+      title: 'End to end',
+      body: 'Design, code, App Store submission, and updates after launch. The same person thinks it up and builds it.',
     },
   ],
   tools: ['TypeScript', 'React Native and Expo', 'Next.js', 'Firebase and Supabase', 'iOS and web'],
-  cta: { label: 'Talk about your app', href: 'mailto:scottymcmurray@gmail.com?subject=Custom%20app' },
 } as const
 
 export const assets = {

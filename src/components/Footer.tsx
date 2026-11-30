@@ -9,7 +9,6 @@ const columns = [
       { label: 'TENFOLD', href: '/apps/app1' },
       { label: 'RADICAL RUSH', href: '/apps/app3' },
       { label: 'Clubhouse Golf', href: '/apps/app5' },
-      { label: 'Custom apps', href: '/apps#custom' },
     ],
   },
   {

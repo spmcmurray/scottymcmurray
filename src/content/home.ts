@@ -14,7 +14,7 @@ export const heroCopy = {
   headlineEmphasis: 'Smarter',
   /** Includes the trailing period. */
   headlineTail: 'data.',
-  lede: 'I build consumer apps, custom apps for businesses, and the BI and AI systems that help companies get answers from their own data.',
+  lede: 'I build consumer apps and the BI and AI systems that help companies get answers from their own data.',
 } as const
 
 export const signOff = 'Designed by Scott McMurray in Ohio'
@@ -24,7 +24,7 @@ export const doors = [
     key: 'apps',
     href: '/apps',
     title: 'Apps',
-    body: 'Try the apps I’ve built, or get a custom iOS or web app made for your business.',
+    body: 'A ten-minute workout, a golf GPS and scorecard, and a reaction game. Designed and built by me.',
     cta: 'Explore apps',
   },
   {
@@ -47,10 +47,9 @@ export const doorExample = {
 export const appsPreview = {
   eyebrow: 'Apps',
   titleLead: 'Small apps that do one job well.',
-  titleEmphasis: 'And custom ones for your business.',
-  body: 'A ten-minute workout, a golf GPS and scorecard, and a reaction game, all designed and built by me. If your business needs an iOS or web app, I can build that too.',
+  titleEmphasis: 'Each one designed and built by me.',
+  body: 'A ten-minute workout, a golf GPS and scorecard, and a reaction game. Small on purpose, so each one does its job and gets out of the way.',
   primary: { label: 'See the apps', href: '/apps' },
-  secondary: { label: 'Get an app built', href: '/apps#custom' },
 } as const
 
 /** Homepage preview of the Data & AI track: a frozen frame of the demo. */
@@ -111,7 +110,7 @@ export const about = {
 
 export const contactBand = {
   eyebrow: 'Get in Touch',
-  titleLead: 'Have a project in mind?',
+  titleLead: 'Questions about the apps?',
   titleEmphasis: 'Or just want to say hi?',
   primary: { label: 'Contact me', href: '/support' },
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/scottymcmurray/' },
