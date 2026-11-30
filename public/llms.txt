@@ -9,7 +9,7 @@
 - [Clubhouse Golf](https://scottymcmurray.com/apps/app5/): A golf GPS and scorecard for iPhone with voice scoring.
 
 ## Data & AI
-- [Data & AI](https://scottymcmurray.com/data-ai/): How a sales background turned into building BI and agentic AI platforms inside complex manufacturing operations, including an interactive demo of a semantic layer.
+- [Data & AI](https://scottymcmurray.com/data-ai/): BI and AI systems that answer plain-language business questions from a company's own data, with an interactive semantic layer demo and how the context layer, semantic layer and AI agent fit together.
 - [Building an AI Analyst Agent](https://scottymcmurray.com/guides/ai-analyst-agent/): A practical guide to agentic analytics architecture: semantic layers, context layers, and querying them through an AI agent.
 
 ## Contact
