@@ -4,6 +4,7 @@ import './globals.css'
 import './afterglow.css'
 import Motion from '@/components/Motion'
 import SiteChrome from '@/components/SiteChrome'
+import { ogImage } from '@/content/og'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -31,12 +32,7 @@ export const metadata: Metadata = {
     siteName: 'Scott McMurray',
     locale: 'en_US',
     type: 'website',
-    images: [{
-      url: 'https://scottymcmurray.com/og-image.jpg',
-      width: 1200,
-      height: 630,
-      alt: 'TENFOLD, Clubhouse Golf and Radical Rush on three iPhones, under the headline Simple apps for a simpler life',
-    }],
+    images: [ogImage],
   },
   twitter: {
     card: 'summary_large_image',
