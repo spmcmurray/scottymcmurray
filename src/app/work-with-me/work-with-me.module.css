@@ -68,14 +68,14 @@
 }
 
 .serviceCard {
-  background: rgba(8, 10, 32, 0.96);
+  background: rgba(255, 255, 255, 0.07);
   border-radius: 1.25rem;
   padding: var(--space-lg);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 150ms ease;
 }
 
 .serviceCard:hover {
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .serviceCard h3 {
@@ -128,9 +128,8 @@
 .benefitsList li {
   padding: var(--space-md);
   margin-bottom: var(--space-sm);
-  background: rgba(8, 10, 32, 0.96);
+  background: rgba(255, 255, 255, 0.07);
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -169,8 +168,7 @@
   justify-content: center;
   width: 60px;
   height: 60px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
   font-weight: 500;
   font-size: 1.5rem;
@@ -191,8 +189,7 @@
 }
 
 .contact {
-  background: rgba(8, 10, 32, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 1.5rem;
   padding: var(--space-xl) var(--space-lg);
   text-align: center;
