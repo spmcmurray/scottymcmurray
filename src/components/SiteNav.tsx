@@ -97,9 +97,8 @@ export default function SiteNav({ variant }: { variant: Variant }) {
   return (
     <header className={`site-nav ${variant === 'hero' ? 'hero-nav' : 'bar-nav'}${scrolled ? ' is-scrolled' : ''}`}>
       <a className="skip" href="#main">Skip to content</a>
-      <Link href="/" className="wordmark">
-        <span className="mk" aria-hidden="true">SM</span>
-        <span>Scott McMurray</span>
+      <Link href="/" className="wordmark signature" aria-label="Scott McMurray, home">
+        <img src="/signature.png" alt="Scott McMurray" width={534} height={144} />
       </Link>
       <nav className="navpill glass" aria-label="Primary">
         {links.map((link) => {
