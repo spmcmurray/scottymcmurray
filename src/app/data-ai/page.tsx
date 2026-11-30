@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     'semantic layer',
     'context layer',
     'AI analyst agent',
-    'Microsoft Fabric',
-    'Power BI',
+    'data modeling',
+    'BI dashboards',
   ],
   openGraph: {
     title: 'Data & AI - Scott McMurray',

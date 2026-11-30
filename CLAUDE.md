@@ -27,6 +27,8 @@ Two tracks, forked from the homepage:
 - The `/data-ai` page deliberately keeps the employer anonymous: no company name, no revenue
   figures, no internal program names. Generic descriptors like "complex
   manufacturing operations" are fine. Keep this in mind before adding new specifics there.
+- No examples that hint at the employer's industry or products, anywhere on the site (including demo data).
+  Use neutral examples (warehouses, regions, freight costs, quotes).
 
 ## Known platform quirk
 
