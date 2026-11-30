@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   title: 'Church Explorer - Scott McMurray',
   description: 'Short lessons on Christian church history and theology, with AI to answer your questions.',
+  alternates: { canonical: '/apps/app2' },
 }
 
 export default function AppTwoPage() {

@@ -5,6 +5,7 @@ import styles from '../app.module.css'
 export const metadata: Metadata = {
   title: 'TENFOLD - Scott McMurray',
   description: 'A ten-minute, no-equipment workout for iPhone, with training plans, streaks and a Strength Score.',
+  alternates: { canonical: '/apps/app1' },
 }
 
 export default function AppOnePage() {

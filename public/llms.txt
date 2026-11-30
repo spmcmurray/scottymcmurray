@@ -1,0 +1,20 @@
+# Scott McMurray
+
+> Ohio-based app developer and data/AI consultant. Builds independent iOS and web apps, and helps complex manufacturing businesses turn scattered data into production BI and AI systems.
+
+## Apps
+- [TENFOLD](https://scottymcmurray.com/apps/app1/): A ten-minute, no-equipment workout app for iPhone, with training plans, streaks and a Strength Score.
+- [RADICAL RUSH](https://scottymcmurray.com/apps/app3/): A Bop-It style reaction game for iPhone with six gestures and global leaderboards.
+- [Clubhouse Golf](https://scottymcmurray.com/apps/app5/): A golf GPS and scorecard for iPhone with voice scoring.
+
+## Consulting
+- [Experience](https://scottymcmurray.com/experience/): How a sales background turned into building BI and agentic AI platforms inside complex manufacturing operations.
+- [Work With Me](https://scottymcmurray.com/work-with-me/): Data and AI consulting services — BI reporting, ML forecasting, AI adoption, and custom AI tooling.
+
+## Writing
+- [Building an AI Analyst Agent](https://scottymcmurray.com/guides/ai-analyst-agent/): A practical guide to agentic analytics architecture — semantic layers, context layers, and querying them through an AI agent.
+
+## Contact
+- [Support](https://scottymcmurray.com/support/)
+- [LinkedIn](https://www.linkedin.com/in/scottymcmurray/)
+- [GitHub](https://github.com/spmcmurray)
