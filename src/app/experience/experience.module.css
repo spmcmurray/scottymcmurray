@@ -140,8 +140,7 @@
 }
 
 .tag {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--color-text-muted);
   padding: 0.5rem 1rem;
   border-radius: 999px;
@@ -149,8 +148,7 @@
 }
 
 .contact {
-  background: rgba(8, 10, 32, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 1.5rem;
   padding: var(--space-xl) var(--space-lg);
   text-align: center;

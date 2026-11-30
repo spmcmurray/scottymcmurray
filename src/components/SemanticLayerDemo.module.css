@@ -15,19 +15,17 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--color-text);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease;
+  transition: background 150ms ease;
 }
 
 .arrow:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .arrow svg {
@@ -55,8 +53,7 @@
   scroll-snap-align: center;
   width: 240px;
   text-align: left;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--color-text-muted);
   padding: 1rem 1.1rem;
   border-radius: 1.1rem;
@@ -68,8 +65,7 @@
 }
 
 .cardActive {
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.14);
   color: var(--color-text);
 }
 
@@ -80,7 +76,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .cardIcon svg {
@@ -133,15 +129,14 @@
   transform: scale(1.3);
 }
 
-.panelWrap {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1rem;
+.panelStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .panel {
-  background: rgba(8, 10, 32, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 1rem;
   padding: 1.5rem 1.6rem;
   min-height: 7rem;
@@ -151,8 +146,7 @@
 }
 
 .panelAnswer {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .stepLabel {
@@ -180,44 +174,6 @@
   color: var(--color-text);
   font-weight: 600;
   font-size: 1.1rem;
-}
-
-.stepDots {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: var(--space-sm);
-}
-
-.stepDotTrack {
-  flex: 1;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  overflow: hidden;
-  position: relative;
-}
-
-.stepDotFill {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-.stepDotProgress {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  border-radius: 999px;
-}
-
-.stepDotDone {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  border-radius: 999px;
 }
 
 .disclaimer {
