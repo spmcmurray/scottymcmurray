@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import styles from './SemanticLayerDemo.module.css'
 import { LineIcon, type LineIconName } from '@/components/Icons'
 
@@ -52,9 +52,6 @@ const questions: DemoQuestion[] = [
   },
 ]
 
-const stepLabels = ['Context Layer', 'Semantic Layer', 'Answer'] as const
-const STEP_DURATION = 2400
-
 const easeOutExpo = [0.16, 1, 0.3, 1] as const
 
 function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
@@ -74,15 +71,8 @@ function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
 
 export default function SemanticLayerDemo() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [step, setStep] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([])
-
-  useEffect(() => {
-    if (step >= stepLabels.length - 1) return
-    const timer = setTimeout(() => setStep((s) => s + 1), STEP_DURATION)
-    return () => clearTimeout(timer)
-  }, [step, activeIndex])
 
   useEffect(() => {
     cardRefs.current[activeIndex]?.scrollIntoView({
@@ -92,13 +82,12 @@ export default function SemanticLayerDemo() {
     })
   }, [activeIndex])
 
-  const selectQuestion = (index: number) => {
-    setActiveIndex(index)
-    setStep(0)
-  }
-
   const active = questions[activeIndex]
-  const stepText = [active.context, active.semantic, active.answer][step]
+  const steps = [
+    { label: 'Context Layer', text: active.context },
+    { label: 'Semantic Layer', text: active.semantic },
+    { label: 'Answer', text: active.answer, isAnswer: true },
+  ]
 
   return (
     <div className={styles.demo}>
@@ -106,7 +95,7 @@ export default function SemanticLayerDemo() {
         <button
           type="button"
           className={styles.arrow}
-          onClick={() => selectQuestion((activeIndex - 1 + questions.length) % questions.length)}
+          onClick={() => setActiveIndex((activeIndex - 1 + questions.length) % questions.length)}
           aria-label="Previous question"
         >
           <ChevronIcon direction="left" />
@@ -121,7 +110,7 @@ export default function SemanticLayerDemo() {
               }}
               type="button"
               className={`${styles.card} ${index === activeIndex ? styles.cardActive : ''}`}
-              onClick={() => selectQuestion(index)}
+              onClick={() => setActiveIndex(index)}
               whileTap={{ scale: 0.96 }}
               animate={{ scale: index === activeIndex ? 1 : 0.94, opacity: index === activeIndex ? 1 : 0.6 }}
               transition={{ duration: 0.4, ease: easeOutExpo }}
@@ -138,7 +127,7 @@ export default function SemanticLayerDemo() {
         <button
           type="button"
           className={styles.arrow}
-          onClick={() => selectQuestion((activeIndex + 1) % questions.length)}
+          onClick={() => setActiveIndex((activeIndex + 1) % questions.length)}
           aria-label="Next question"
         >
           <ChevronIcon direction="right" />
@@ -151,54 +140,25 @@ export default function SemanticLayerDemo() {
             key={q.question}
             type="button"
             className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ''}`}
-            onClick={() => selectQuestion(index)}
+            onClick={() => setActiveIndex(index)}
             aria-label={`Show the ${q.department} question`}
           />
         ))}
       </div>
 
-      <div className={styles.panelWrap}>
-        <AnimatePresence mode="wait">
+      <div className={styles.panelStack}>
+        {steps.map((s, index) => (
           <motion.div
-            key={`${activeIndex}-${step}`}
-            className={`${styles.panel} ${step === stepLabels.length - 1 ? styles.panelAnswer : ''}`}
-            initial={{ opacity: 0, x: 48, scale: 0.96 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -48, scale: 0.96 }}
-            transition={{ duration: 0.55, ease: easeOutExpo }}
+            key={`${active.question}-${s.label}`}
+            className={`${styles.panel} ${s.isAnswer ? styles.panelAnswer : ''}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: easeOutExpo, delay: index * 0.1 }}
           >
-            <span className={styles.stepLabel}>{stepLabels[step]}</span>
-            <p>{stepText}</p>
+            <span className={styles.stepLabel}>{s.label}</span>
+            <p>{s.text}</p>
           </motion.div>
-        </AnimatePresence>
-
-        <div className={styles.stepDots}>
-          {stepLabels.map((label, index) => (
-            <button
-              key={label}
-              type="button"
-              className={styles.stepDotTrack}
-              onClick={() => setStep(index)}
-              aria-label={`Jump to ${label}`}
-            >
-              <span className={styles.stepDotFill}>
-                {index === step && (
-                  <motion.span
-                    key={`${activeIndex}-${step}-progress`}
-                    className={styles.stepDotProgress}
-                    initial={{ width: '0%' }}
-                    animate={{ width: '100%' }}
-                    transition={{
-                      duration: step === stepLabels.length - 1 ? 0.3 : STEP_DURATION / 1000,
-                      ease: 'linear',
-                    }}
-                  />
-                )}
-                {index < step && <span className={styles.stepDotDone} />}
-              </span>
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
 
       <p className={styles.disclaimer}>Simplified for illustration. Not real company data.</p>
