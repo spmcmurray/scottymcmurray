@@ -1,0 +1,26 @@
+# scottymcmurray.com
+
+Next.js 14 (App Router), static export (`output: 'export'`) deployed to GitHub Pages via
+`.github/workflows/nextjs.yml` on push to `main`. No server runtime at request time.
+
+## Design rules
+
+- **No borders on cards.** Cards get their visual separation from the page background purely
+  through fill color/opacity (e.g. `rgba(255, 255, 255, 0.06–0.14)` on the dark navy page
+  background), never a `border`. If a card doesn't look like it "pops" without a border, the fix
+  is to brighten the fill, not add a border back.
+- **No em dashes in copy.** Use periods, commas, or a colon instead. Applies to body copy and
+  metadata descriptions; code comments are unaffected.
+
+## Content rules
+
+- The `/experience` page deliberately keeps the employer anonymous: no company name, no revenue
+  figures, no internal program names. Generic descriptors like "complex
+  manufacturing operations" are fine. Keep this in mind before adding new specifics there.
+
+## Known platform quirk
+
+GitHub's Pages deploy workflow has occasionally cancelled a run before any job starts (0 jobs,
+conclusion `cancelled`) immediately after a prior run finishes. If that happens, push a trivial
+`git commit --allow-empty` to `main` to retrigger it — don't keep retrying the GitHub API's
+`rerun`/`workflow_dispatch` endpoints, they aren't permitted for this session's token.
