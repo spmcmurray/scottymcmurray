@@ -22,12 +22,12 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://scottymcmurray.com'),
   title: 'Scott McMurray - Simple Apps, Smarter Data',
-  description: 'Designed by Scott McMurray in Ohio. Consumer apps, custom apps for businesses, and BI and AI systems that help companies get answers from their own data.',
-  keywords: ['Scott McMurray', 'Scotty McMurray', 'app developer', 'custom app development', 'Ohio developer', 'business intelligence', 'TENFOLD', 'RADICAL RUSH'],
+  description: 'Designed by Scott McMurray in Ohio. Consumer apps, and BI and AI systems that help companies get answers from their own data.',
+  keywords: ['Scott McMurray', 'Scotty McMurray', 'app developer', 'Ohio developer', 'business intelligence', 'TENFOLD', 'RADICAL RUSH'],
   authors: [{ name: 'Scott McMurray' }],
   openGraph: {
     title: 'Scott McMurray - Simple Apps, Smarter Data',
-    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
+    description: 'Consumer apps, and BI and AI systems built by Scott McMurray in Ohio.',
     url: 'https://scottymcmurray.com',
     siteName: 'Scott McMurray',
     locale: 'en_US',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Scott McMurray - Simple Apps, Smarter Data',
-    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
+    description: 'Consumer apps, and BI and AI systems built by Scott McMurray in Ohio.',
   },
 }
 
@@ -55,10 +55,9 @@ const personStructuredData = {
     'Microsoft Fabric',
     'Agentic AI',
     'iOS App Development',
-    'Custom App Development',
   ],
   description:
-    'Ohio-based app developer and data and AI builder. Builds consumer iOS and web apps, custom apps for businesses, and BI and AI systems that help companies get answers from their own data.',
+    'Ohio-based app developer and data and AI builder. Builds consumer iOS and web apps, and BI and AI systems that help companies get answers from their own data.',
 }
 
 export default function RootLayout({

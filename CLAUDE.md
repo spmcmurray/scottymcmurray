@@ -6,12 +6,12 @@ Next.js 14 (App Router), static export (`output: 'export'`) deployed to GitHub P
 ## Site structure
 
 Two tracks, forked from the homepage:
-- **Apps** (`/apps`): consumer apps (individual pages under `/apps/appN`) plus custom iOS and web
-  apps for businesses. Copy lives in `src/content/apps.ts`.
+- **Apps** (`/apps`): consumer apps (individual pages under `/apps/appN`) and a "How I build"
+  section. Copy lives in `src/content/apps.ts`.
 - **Data & AI** (`/data-ai`): the BI/AI story, the semantic layer demo, and the analyst agent
   guide (`/guides/ai-analyst-agent`). Contact here stays soft ("let's talk"), no services list.
 
-`/experience` and `/work-with-me` are retired and redirect in the browser (`src/components/Redirect.tsx`).
+`/experience`, `/work-with-me` and `/landing` are retired and redirect in the browser (`src/components/Redirect.tsx`).
 
 ## Design rules
 
@@ -27,6 +27,9 @@ Two tracks, forked from the homepage:
 - The `/data-ai` page deliberately keeps the employer anonymous: no company name, no revenue
   figures, no internal program names. Generic descriptors like "complex
   manufacturing operations" are fine. Keep this in mind before adding new specifics there.
+- No soliciting for clients or freelance work anywhere on the site: no services lists, "hire me",
+  "need an app built?", free consultations or project-intake CTAs. Showing work and a neutral
+  "get in touch" or "say hi" is fine.
 - No examples that hint at the employer's industry or products, anywhere on the site (including demo data).
   Use neutral examples (warehouses, regions, freight costs, quotes).
 

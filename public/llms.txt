@@ -1,9 +1,9 @@
 # Scott McMurray
 
-> Ohio-based app developer and data and AI builder. Builds consumer iOS and web apps, custom apps for businesses, and BI and AI systems that help companies get answers from their own data.
+> Ohio-based app developer and data and AI builder. Builds consumer iOS and web apps, and BI and AI systems that help companies get answers from their own data.
 
 ## Apps
-- [Apps overview](https://scottymcmurray.com/apps/): Consumer apps built and shipped, plus custom iOS and web apps for businesses.
+- [Apps overview](https://scottymcmurray.com/apps/): Consumer apps built and shipped.
 - [TENFOLD](https://scottymcmurray.com/apps/app1/): A ten-minute, no-equipment workout app for iPhone, with training plans, streaks and a Strength Score.
 - [RADICAL RUSH](https://scottymcmurray.com/apps/app3/): A Bop-It style reaction game for iPhone with six gestures and global leaderboards.
 - [Clubhouse Golf](https://scottymcmurray.com/apps/app5/): A golf GPS and scorecard for iPhone with voice scoring.
