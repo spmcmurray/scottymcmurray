@@ -65,9 +65,9 @@ export default function DataAiPage() {
           {layers.titleLead} <em>{layers.titleEmphasis}</em>
         </h2>
         <ol className="layer-cards">
-          {layers.columns.map((column, index) => (
+          {layers.columns.map((column) => (
             <li key={column.title}>
-              <span className="layer-n">0{index + 1}</span>
+              <span className="layer-n">{column.label}</span>
               <h3>{column.title}</h3>
               <p>{column.body}</p>
             </li>
@@ -97,6 +97,7 @@ export default function DataAiPage() {
           ))}
         </ul>
         <p className="edu">{background.education}</p>
+        <p className="eyebrow chips-label">Under the hood</p>
         <div className="chips" aria-label="Tools I work with">
           {tools.map((tool) => (
             <span key={tool}>{tool}</span>

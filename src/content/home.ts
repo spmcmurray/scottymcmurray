@@ -57,12 +57,12 @@ export const dataPreview = {
   eyebrow: 'Data & AI',
   titleLead: 'Ask a business question.',
   titleEmphasis: 'Get an answer you can trust.',
-  body: 'I build BI and AI systems that answer plain-language questions from a company’s own data. A context layer explains how the business works, a semantic layer defines the metrics, and an AI agent puts the two together.',
+  body: 'I build BI and AI systems that let anyone in a company ask a question in plain English. They know how the business talks and which numbers to trust, so the answer comes back straight, with its work shown.',
   example: {
     question: 'What’s our win rate on quotes over $50k this quarter?',
     steps: [
-      { label: 'Context layer', text: '“Win rate” means won ÷ (won + lost), so stalled quotes don’t drag the number down.' },
-      { label: 'Semantic layer', text: 'Sales.WinRate, Quote Value > $50,000, Quarter = current.' },
+      { label: 'What it knows about your business', text: '“Win rate” only counts quotes that were won or lost, so stalled quotes don’t drag the number down.' },
+      { label: 'Which number it used', text: 'Sales win rate, quotes over $50,000, this quarter.' },
       { label: 'Answer', text: '38% win rate, up from 31% last quarter.', isAnswer: true },
     ],
     caption: 'Simplified example, not real company data.',
