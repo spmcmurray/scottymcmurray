@@ -9,15 +9,15 @@ const columns = [
       { label: 'TENFOLD', href: '/apps/app1' },
       { label: 'RADICAL RUSH', href: '/apps/app3' },
       { label: 'Clubhouse Golf', href: '/apps/app5' },
+      { label: 'Custom apps', href: '/apps#custom' },
     ],
   },
   {
-    title: 'Professional',
-    links: [{ label: 'Experience', href: '/experience' }],
-  },
-  {
-    title: 'Writing',
-    links: [{ label: 'AI Analyst Agent', href: '/guides/ai-analyst-agent' }],
+    title: 'Data & AI',
+    links: [
+      { label: 'Overview', href: '/data-ai' },
+      { label: 'AI Analyst Agent', href: '/guides/ai-analyst-agent' },
+    ],
   },
   {
     title: 'Legal',
@@ -48,7 +48,7 @@ export default function Footer() {
             <span className="mk" aria-hidden="true">SM</span>
             <span>Scott McMurray</span>
           </Link>
-          <p>Simple apps for a simpler life</p>
+          <p>Simple apps. Smarter data.</p>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>

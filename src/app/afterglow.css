@@ -789,6 +789,7 @@
 
 .ag .phead .ico { width: 56px; height: 56px; }
 
+.ag .phead h2,
 .ag .phead h3 {
   font-size: 40px;
   font-weight: 300;
@@ -797,11 +798,13 @@
   margin: 0;
 }
 
+.ag .phead h2 a,
 .ag .phead h3 a {
   color: #fff;
   text-decoration: none;
 }
 
+.ag .phead h2 a:hover,
 .ag .phead h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .ag .phead p {
@@ -1330,6 +1333,148 @@ a.ag-tag:hover,
   .ag .points { grid-template-columns: 1fr 1fr; gap: 20px; padding: 28px 0; }
 }
 
+/* ---------- homepage fork: one doorway per track ---------- */
+.ag .hero.fork {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding-bottom: 110px;
+}
+
+.ag .doors {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 1080px;
+  margin-top: 64px;
+}
+
+.ag .door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 36px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-decoration: none;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.ag .door:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-3px);
+}
+
+.ag .door h2 {
+  font-size: 44px;
+  margin: 0;
+}
+
+.ag .door p {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  max-width: 30em;
+}
+
+.ag .door .pill {
+  margin-top: 6px;
+}
+
+.ag .door-icons,
+.ag .door-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.ag .door-icons img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.6);
+}
+
+.ag .door-steps span {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.012em;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(8, 10, 36, 0.55);
+}
+
+.ag .door-steps i {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- inner pages built on the .ag system (e.g. /apps) ---------- */
+.ag .sec-h.page-intro {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.ag h1.page-title {
+  font-size: 64px;
+  white-space: normal;
+  max-width: none;
+  line-height: 1.05;
+  margin: 18px 0 0;
+}
+
+.ag .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.ag .chips span {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ag .custom-cta {
+  justify-content: flex-start;
+  margin-top: 36px;
+}
+
+.ag.apps-page {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 1280px) {
+  .ag h1.page-title { font-size: clamp(40px, 5vw, 56px); max-width: none; }
+}
+
+@media (max-width: 900px) {
+  .ag .doors { grid-template-columns: 1fr; max-width: 560px; }
+}
+
+@media (max-width: 600px) {
+  .ag .hero.fork { padding-bottom: 72px; }
+  .ag .doors { margin-top: 40px; gap: 14px; }
+  .ag .door { padding: 26px; border-radius: 26px; }
+  .ag .door h2 { font-size: 34px; }
+  .ag .door p { font-size: 15.5px; }
+  .ag .door-icons img { width: 48px; height: 48px; border-radius: 12px; }
+  .ag h1.page-title { font-size: 42px; }
+}
+
 #main:focus {
   outline: none;
 }
@@ -1550,11 +1695,15 @@ a.ag-tag:hover,
   .ag .dock,
   .ag .panel,
   .navpill,
-  .bar-nav,
   .ag .mini span,
-  .ag .tag {
-    border-color: #fff;
-    border-width: 2px;
+  .ag .tag,
+  .ag .door,
+  .ag .chips span {
+    border: 2px solid #fff;
+  }
+
+  .bar-nav {
+    border-bottom: 2px solid #fff;
   }
 
   .ag .note span,

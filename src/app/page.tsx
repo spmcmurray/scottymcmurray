@@ -3,36 +3,25 @@ import Link from 'next/link'
 import SiteNav from '@/components/SiteNav'
 import Footer from '@/components/Footer'
 import { ArrowIcon, StrokeIcon } from '@/components/Icons'
-import {
-  about,
-  appsIntro,
-  assets,
-  clubhouse,
-  contactBand,
-  guideCard,
-  heroCopy,
-  heroNotes,
-  highlights,
-  radicalRush,
-  skills,
-  tenfold,
-} from '@/content/home'
+import { about, contactBand, doors, heroCopy, highlights } from '@/content/home'
+import { assets } from '@/content/apps'
+
 export const metadata: Metadata = {
-  title: 'Scott McMurray - Simple Apps for a Simpler Life',
+  title: 'Scott McMurray - Simple Apps, Smarter Data',
   description:
-    'Designed by Scott McMurray in Ohio. Simple apps for a simpler life, plus writing on AI-enabled analytics and analyst agent architecture.',
+    'Designed by Scott McMurray in Ohio. Consumer apps, custom apps for businesses, and BI and AI systems that help companies get answers from their own data.',
   keywords: [
-    'app developer',
-    'indie apps',
-    'simple apps',
-    'Ohio developer',
     'Scott McMurray',
+    'app developer',
+    'custom app development',
+    'Ohio developer',
+    'business intelligence',
     'AI analyst agent',
-    'self-service reporting',
+    'semantic layer',
   ],
   openGraph: {
-    title: 'Scott McMurray - Simple Apps for a Simpler Life',
-    description: 'Designed by Scott McMurray in Ohio. Simple apps, and writing on AI-enabled analytics.',
+    title: 'Scott McMurray - Simple Apps, Smarter Data',
+    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
     type: 'website',
     locale: 'en_US',
     images: [
@@ -46,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Scott McMurray - Simple Apps for a Simpler Life',
-    description: 'Designed by Scott McMurray in Ohio. Simple apps, and writing on AI-enabled analytics.',
+    title: 'Scott McMurray - Simple Apps, Smarter Data',
+    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
     images: ['https://scottymcmurray.com/og-image.jpg'],
   },
   alternates: {
@@ -55,68 +44,23 @@ export const metadata: Metadata = {
   },
 }
 
-function PhoneShot({
-  src,
-  alt,
-  className,
-  href,
-  width,
-  height,
-  priority = false,
-  loading = 'lazy',
-}: {
-  src: string
-  alt: string
-  className?: string
-  href: string
-  width: number
-  height: number
-  priority?: boolean
-  loading?: 'eager' | 'lazy'
-}) {
-  return (
-    <Link href={href} className={className ? `phone ${className}` : 'phone'}>
-      <span className="island" aria-hidden="true" />
-      <span className="scr">
-        <img
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          fetchPriority={priority ? 'high' : undefined}
-          loading={priority ? 'eager' : loading}
-        />
-      </span>
-    </Link>
-  )
-}
-
-function AppMark({ kind }: { kind: 'tenfold' | 'golf' | 'rr' | 'nexus' | 'ce' | 'shield' }) {
-  if (kind === 'shield') {
+function DoorVisual({ kind }: { kind: 'apps' | 'data' }) {
+  if (kind === 'apps') {
     return (
-      <span className="ico glyph" aria-hidden="true">
-        <StrokeIcon name="shield" />
+      <span className="door-icons" aria-hidden="true">
+        <img src={assets.iconTenfold} alt="" width={56} height={56} />
+        <img src={assets.iconGolf} alt="" width={56} height={56} />
+        <img src={assets.iconRr} alt="" width={56} height={56} />
       </span>
     )
   }
-  if (kind === 'ce') {
-    return (
-      <span className="ico ce" aria-hidden="true">
-        <span>CE</span>
-      </span>
-    )
-  }
-  const src =
-    kind === 'tenfold'
-      ? assets.iconTenfold
-      : kind === 'golf'
-        ? assets.iconGolf
-        : kind === 'rr'
-          ? assets.iconRr
-          : assets.iconNexus
   return (
-    <span className="ico" aria-hidden="true">
-      <img src={src} alt="" />
+    <span className="door-steps" aria-hidden="true">
+      <span>Context</span>
+      <i>→</i>
+      <span>Semantic</span>
+      <i>→</i>
+      <span>Answer</span>
     </span>
   )
 }
@@ -124,311 +68,97 @@ function AppMark({ kind }: { kind: 'tenfold' | 'golf' | 'rr' | 'nexus' | 'ce' | 
 export default function Home() {
   return (
     <>
-    <SiteNav variant="hero" />
-    <div className="ag">
-      <main id="main" tabIndex={-1}>
-        <section className="stage hero" data-bg="hero" aria-labelledby="hero-title">
-
-          <div className="copy">
-            <p className="signature">{heroCopy.eyebrow}</p>
-            <h1 id="hero-title">
-              {heroCopy.headlineLead} <em>{heroCopy.headlineEmphasis}</em> {heroCopy.headlineTail}
-            </h1>
-            <p className="lede">{heroCopy.lede}</p>
-            <div className="ctas">
-              <a className="pill white" href={heroCopy.primaryCta.href}>
-                {heroCopy.primaryCta.label} <ArrowIcon />
-              </a>
-              <Link className="pill glass" href={heroCopy.secondaryCta.href}>
-                {heroCopy.secondaryCta.label}
-              </Link>
+      <SiteNav variant="hero" />
+      <div className="ag">
+        <main id="main" tabIndex={-1}>
+          <section className="stage hero fork" data-bg="hero" aria-labelledby="hero-title">
+            <div className="copy">
+              <p className="signature">{heroCopy.eyebrow}</p>
+              <h1 id="hero-title">
+                {heroCopy.headlineLead} <em>{heroCopy.headlineEmphasis}</em> {heroCopy.headlineTail}
+              </h1>
+              <p className="lede">{heroCopy.lede}</p>
             </div>
-          </div>
 
-          <div className="rack">
-            <div className="notes">
-              {heroNotes.map((note, index) => (
-                <div className={`note glass n${index + 1}`} key={note.title}>
-                  <AppMark kind={note.icon} />
+            <nav className="doors" aria-label="Choose a track">
+              {doors.map((door) => (
+                <Link key={door.key} href={door.href} className="door">
+                  <h2>{door.title}</h2>
+                  <p>{door.body}</p>
+                  <DoorVisual kind={door.key} />
+                  <span className="pill white">
+                    {door.cta} <ArrowIcon />
+                  </span>
+                </Link>
+              ))}
+            </nav>
+          </section>
+
+          <section className="band" aria-label="Highlights">
+            <div className="points">
+              {highlights.map((item) => (
+                <div className="feat" key={item.title}>
+                  <StrokeIcon name={item.icon} />
                   <div>
-                    <b>{note.title}</b>
-                    <span>{note.body}</span>
+                    <b>{item.title}</b>
+                    <span>{item.body}</span>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="phones">
-              <PhoneShot
-                className="p1"
-                href={tenfold.href}
-                src={assets.tenfoldHome}
-                width={780}
-                height={1688}
-                loading="eager"
-                alt="TENFOLD mid-workout: Jump Step Jump in the warmup, with a timer and pause button"
-              />
-              <PhoneShot
-                className="p3"
-                href={radicalRush.href}
-                src={assets.rrSwipe}
-                width={780}
-                height={1688}
-                loading="eager"
-                alt="RADICAL RUSH with a score of 2200 and a pink swipe-up prompt"
-              />
-              <PhoneShot
-                className="p2"
-                href={clubhouse.href}
-                src={assets.golfScore}
-                width={780}
-                height={1696}
-                priority
-                alt="Clubhouse Golf score entry for hole 1, with score, putts, and fairway over the course map"
-              />
-              <div className="fade" aria-hidden="true" />
-              <div className="dock glass">
-                <Link href={tenfold.href} className="ico">
-                  <img src={assets.iconTenfold} alt="" />
-                  <span className="sr-only">TENFOLD</span>
-                </Link>
-                <Link href={clubhouse.href} className="ico">
-                  <img src={assets.iconGolf} alt="" />
-                  <span className="sr-only">Clubhouse Golf</span>
-                </Link>
-                <Link href={radicalRush.href} className="ico">
-                  <img src={assets.iconRr} alt="" />
-                  <span className="sr-only">RADICAL RUSH</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="band" aria-label="Highlights">
-          <div className="points">
-            {highlights.map((item) => (
-              <div className="feat" key={item.title}>
-                <StrokeIcon name={item.icon} />
-                <div>
-                  <b>{item.title}</b>
-                  <span>{item.body}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="sec" id="apps" aria-labelledby="apps-title">
-          <div className="sec-h">
-            <div>
-              <p className="eyebrow">{appsIntro.eyebrow}</p>
-              <h2 id="apps-title">
-                {appsIntro.titleLead}
-                <br />
-                <em>{appsIntro.titleEmphasis}</em>
-              </h2>
-            </div>
-            <p className="sub">{appsIntro.sub}</p>
-          </div>
-
-          <div className="plate golf" data-bg="golf">
-            <div className="phead">
-              <div className="row">
-                <Link href={clubhouse.href} className="ico" aria-label={clubhouse.name}>
-                  <img src={assets.iconGolf} alt="" />
-                </Link>
-                <span className="tag">{clubhouse.tag}</span>
-              </div>
-              <h3>
-                <Link href={clubhouse.href}>{clubhouse.name}</Link>
-              </h3>
-              <p>{clubhouse.body}</p>
-            </div>
-            <div className="caps">
-              {clubhouse.captions.map((cap) => (
-                <div className="cap glass" key={cap.n}>
-                  <i>{cap.n}</i>
-                  <b>{cap.title}</b>
-                  <span>{cap.body}</span>
-                </div>
-              ))}
-            </div>
-            <div className="trio">
-              <PhoneShot
-                href={clubhouse.href}
-                src={assets.golfMap}
-                width={780}
-                height={1696}
-                alt="Clubhouse Golf hole map showing 216 yards to the middle of the green"
-              />
-              <PhoneShot
-                className="c2"
-                href={clubhouse.href}
-                src={assets.golfScore}
-                width={780}
-                height={1696}
-                alt="Clubhouse Golf score, putts, and fairway controls over the hole map"
-              />
-              <PhoneShot
-                href={clubhouse.href}
-                src={assets.golfCard}
-                width={780}
-                height={1696}
-                alt="Clubhouse Golf scorecard with par, yards, and handicap for each hole"
-              />
-            </div>
-          </div>
-
-          <div className="duo">
-            <article className="plate" data-bg="tenfold">
-              <div className="phead">
-                <div className="row">
-                  <Link href={tenfold.href} className="ico" aria-label={tenfold.name}>
-                    <img src={assets.iconTenfold} alt="" />
-                  </Link>
-                  <span className="tag">{tenfold.tag}</span>
-                </div>
-                <h3>
-                  <Link href={tenfold.href}>{tenfold.name}</Link>
-                </h3>
-                <p>{tenfold.body}</p>
-                <div className="mini">
-                  {tenfold.pills.map((pill) => (
-                    <span key={pill}>{pill}</span>
-                  ))}
-                </div>
-              </div>
-              <PhoneShot
-                href={tenfold.href}
-                src={assets.tenfoldHome}
-                width={780}
-                height={1688}
-                alt="TENFOLD workout screen with the exercise demo and countdown timer"
-              />
-            </article>
-            <article className="plate" data-bg="rush">
-              <div className="phead">
-                <div className="row">
-                  <Link href={radicalRush.href} className="ico" aria-label={radicalRush.name}>
-                    <img src={assets.iconRr} alt="" />
-                  </Link>
-                  <span className="tag">{radicalRush.tag}</span>
-                </div>
-                <h3>
-                  <Link href={radicalRush.href}>{radicalRush.name}</Link>
-                </h3>
-                <p>{radicalRush.body}</p>
-                <div className="mini">
-                  {radicalRush.pills.map((pill) => (
-                    <span key={pill}>{pill}</span>
-                  ))}
-                </div>
-              </div>
-              <PhoneShot
-                href={radicalRush.href}
-                src={assets.rrSwipe}
-                width={780}
-                height={1688}
-                alt="RADICAL RUSH swipe-up game screen"
-              />
-            </article>
-          </div>
-        </section>
-
-        <section className="sec" id="about" aria-labelledby="about-title">
-          <p className="eyebrow">{about.eyebrow}</p>
-          <h2 className="statement" id="about-title">
-            {about.statementLead} <span>{about.statementRest}</span>
-          </h2>
-          <div className="three">
-            {about.columns.map((column) => (
-              <div key={column.title}>
-                <h3>{column.title}</h3>
-                <p>
-                  {column.parts.map((part, index) =>
-                    'strong' in part ? <strong key={index}>{part.strong}</strong> : <span key={index}>{part.text}</span>
-                  )}
-                </p>
-              </div>
-            ))}
-          </div>
-          <ul className="stats" aria-label="At a glance">
-            {about.stats.map((stat) => (
-              <li className="stat" key={stat.label}>
-                <p className="stat-number">{stat.number}</p>
-                <p className="stat-label">{stat.label}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="sec" id="skills" aria-labelledby="skills-title">
-          <div className="sec-h">
-            <div>
-              <p className="eyebrow">{skills.eyebrow}</p>
-              <h2 id="skills-title">
-                {skills.titleLead}
-                <br />
-                <em>{skills.titleEmphasis}</em>
-              </h2>
-            </div>
-          </div>
-          <div className="sg">
-            <div className="panel">
-              {skills.groups.map((group) => (
-                <div key={group.title}>
-                  <h3>{group.title}</h3>
-                  <ul>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <div className="guide stage" data-bg="guide">
-              <div className="copy-block">
-                <p className="eyebrow">{guideCard.eyebrow}</p>
-                <h3>
-                  {guideCard.titleLead}
-                  <br />
-                  {guideCard.titleRest}
-                </h3>
-                <p>{guideCard.body}</p>
-              </div>
-              <div className="cta-row">
-                <Link className="pill white" href={guideCard.cta.href}>
-                  {guideCard.cta.label} <ArrowIcon />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="sec" id="contact" aria-labelledby="contact-title">
-          <div className="contact stage" data-bg="contact">
-            <p className="eyebrow">{contactBand.eyebrow}</p>
-            <h2 id="contact-title">
-              {contactBand.titleLead}
-              <br />
-              <em>{contactBand.titleEmphasis}</em>
+          <section className="sec" id="about" aria-labelledby="about-title">
+            <p className="eyebrow">{about.eyebrow}</p>
+            <h2 className="statement" id="about-title">
+              {about.statementLead} <span>{about.statementRest}</span>
             </h2>
-            <div className="ctas">
-              <Link className="pill white" href={contactBand.primary.href}>
-                {contactBand.primary.label} <ArrowIcon />
-              </Link>
-              <a className="pill glass" href={contactBand.linkedin.href} target="_blank" rel="noopener noreferrer">
-                {contactBand.linkedin.label}
-              </a>
-              <a className="pill glass" href={contactBand.github.href} target="_blank" rel="noopener noreferrer">
-                {contactBand.github.label}
-              </a>
+            <div className="three">
+              {about.columns.map((column) => (
+                <div key={column.title}>
+                  <h3>{column.title}</h3>
+                  <p>
+                    {column.parts.map((part, index) =>
+                      'strong' in part ? <strong key={index}>{part.strong}</strong> : <span key={index}>{part.text}</span>
+                    )}
+                  </p>
+                </div>
+              ))}
             </div>
-          </div>
-        </section>
-      </main>
-    </div>
-    <Footer />
+            <ul className="stats" aria-label="At a glance">
+              {about.stats.map((stat) => (
+                <li className="stat" key={stat.label}>
+                  <p className="stat-number">{stat.number}</p>
+                  <p className="stat-label">{stat.label}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="sec" id="contact" aria-labelledby="contact-title">
+            <div className="contact stage" data-bg="contact">
+              <p className="eyebrow">{contactBand.eyebrow}</p>
+              <h2 id="contact-title">
+                {contactBand.titleLead}
+                <br />
+                <em>{contactBand.titleEmphasis}</em>
+              </h2>
+              <div className="ctas">
+                <Link className="pill white" href={contactBand.primary.href}>
+                  {contactBand.primary.label} <ArrowIcon />
+                </Link>
+                <a className="pill glass" href={contactBand.linkedin.href} target="_blank" rel="noopener noreferrer">
+                  {contactBand.linkedin.label}
+                </a>
+                <a className="pill glass" href={contactBand.github.href} target="_blank" rel="noopener noreferrer">
+                  {contactBand.github.label}
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <Footer />
     </>
   )
 }
