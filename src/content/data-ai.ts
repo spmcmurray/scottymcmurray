@@ -42,7 +42,7 @@ export const background = {
   columns: [
     {
       title: 'Sales first',
-      body: 'Years in sales at a manufacturer showed me how the business really runs: the customers, the plants, and the numbers people argue about.',
+      body: 'Years in sales at a manufacturer showed me how the business really runs: the customers, the operations, and the numbers people argue about.',
     },
     {
       title: 'Then data',
