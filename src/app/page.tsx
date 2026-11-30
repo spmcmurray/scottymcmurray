@@ -6,6 +6,7 @@ import PhoneShot from '@/components/PhoneShot'
 import { ArrowIcon } from '@/components/Icons'
 import { about, appsPreview, contactBand, dataPreview, doorExample, doors, heroCopy } from '@/content/home'
 import { assets, clubhouse, radicalRush, tenfold } from '@/content/apps'
+import { ogImage } from '@/content/og'
 
 export const metadata: Metadata = {
   title: 'Scott McMurray - Simple Apps, Smarter Data',
@@ -25,20 +26,13 @@ export const metadata: Metadata = {
     description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
     type: 'website',
     locale: 'en_US',
-    images: [
-      {
-        url: 'https://scottymcmurray.com/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'TENFOLD, Clubhouse Golf and Radical Rush on three iPhones, under the headline Simple apps for a simpler life',
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Scott McMurray - Simple Apps, Smarter Data',
     description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
-    images: ['https://scottymcmurray.com/og-image.jpg'],
+    images: [ogImage.url],
   },
   alternates: {
     canonical: '/',

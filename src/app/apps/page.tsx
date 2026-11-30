@@ -3,6 +3,7 @@ import Link from 'next/link'
 import PhoneShot from '@/components/PhoneShot'
 import { ArrowIcon } from '@/components/Icons'
 import { appsIntro, assets, clubhouse, customApps, radicalRush, tenfold } from '@/content/apps'
+import { ogImage } from '@/content/og'
 
 export const metadata: Metadata = {
   title: 'Apps - Scott McMurray',
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
     description: 'Consumer apps I’ve built and shipped, and custom iOS and web apps for businesses.',
     type: 'website',
     locale: 'en_US',
+    images: [ogImage],
   },
   alternates: {
     canonical: '/apps',

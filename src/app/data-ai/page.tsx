@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowIcon } from '@/components/Icons'
 import SemanticLayerDemo from '@/components/SemanticLayerDemo'
 import { background, dataContact, dataIntro, demoPlate, guide, layers, tools } from '@/content/data-ai'
+import { ogImage } from '@/content/og'
 
 export const metadata: Metadata = {
   title: 'Data & AI - Scott McMurray',
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
       'BI and AI systems that answer plain-language business questions from a company’s own data. Try the semantic layer demo.',
     type: 'website',
     locale: 'en_US',
+    images: [ogImage],
   },
   alternates: {
     canonical: '/data-ai',

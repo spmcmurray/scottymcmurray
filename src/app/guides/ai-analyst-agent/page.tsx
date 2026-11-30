@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import styles from './guide.module.css'
+import { ogImage } from '@/content/og'
 
 export const metadata: Metadata = {
   title: 'Building an AI Analyst Agent: A Practical Best-Practices Guide',
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
       'How to connect an AI assistant to a governed semantic model so business users get trustworthy answers in plain English.',
     type: 'article',
     locale: 'en_US',
+    images: [ogImage],
   },
   alternates: {
     canonical: '/guides/ai-analyst-agent',
