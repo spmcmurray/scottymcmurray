@@ -46,8 +46,7 @@
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.16);
   box-shadow: none;
 }
 
@@ -210,8 +209,7 @@
   padding: 8px;
   padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   border-radius: 18px;
-  background: rgba(7, 10, 46, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #171c4a;
   box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.6);
   max-height: calc(100dvh - var(--header-height) - 24px);
   overflow: auto;
@@ -568,9 +566,8 @@
   gap: 12px;
   align-items: flex-start;
   pointer-events: auto;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5);
 }
 
 .ag .n1 { left: calc(50% - 664px); top: 70px; }
@@ -618,9 +615,8 @@
   gap: 14px;
   padding: 12px;
   border-radius: 30px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5);
 }
 
 .ag .dock .ico {
@@ -774,7 +770,6 @@
   border-radius: 36px;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .ag .phead {
@@ -794,6 +789,7 @@
 
 .ag .phead .ico { width: 56px; height: 56px; }
 
+.ag .phead h2,
 .ag .phead h3 {
   font-size: 40px;
   font-weight: 300;
@@ -802,11 +798,13 @@
   margin: 0;
 }
 
+.ag .phead h2 a,
 .ag .phead h3 a {
   color: #fff;
   text-decoration: none;
 }
 
+.ag .phead h2 a:hover,
 .ag .phead h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .ag .phead p {
@@ -826,7 +824,7 @@
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.94);
   text-decoration: none;
   width: fit-content;
@@ -834,7 +832,7 @@
 
 a.ag-tag:hover,
 .ag a.tag:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .ag .mini {
@@ -849,8 +847,7 @@ a.ag-tag:hover,
   letter-spacing: 0.012em;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(8, 10, 36, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 10, 36, 0.55);
   color: #fff;
 }
 
@@ -888,9 +885,8 @@ a.ag-tag:hover,
   border-radius: 18px;
   padding: 14px 18px;
   width: 330px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5);
 }
 
 .ag .cap b {
@@ -1032,8 +1028,7 @@ a.ag-tag:hover,
   border-radius: 28px;
   padding: 32px 24px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
   box-shadow: none;
 }
 
@@ -1071,8 +1066,7 @@ a.ag-tag:hover,
 .ag .panel {
   border-radius: 32px;
   padding: 44px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
   box-shadow: none;
 }
 
@@ -1100,7 +1094,6 @@ a.ag-tag:hover,
   flex-direction: column;
   justify-content: space-between;
   min-height: 560px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -1136,7 +1129,6 @@ a.ag-tag:hover,
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.16);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -1341,20 +1333,321 @@ a.ag-tag:hover,
   .ag .points { grid-template-columns: 1fr 1fr; gap: 20px; padding: 28px 0; }
 }
 
+/* ---------- homepage fork: one doorway per track ---------- */
+.ag .hero.fork {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding-bottom: 110px;
+}
+
+.ag .doors {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 1080px;
+  margin-top: 64px;
+}
+
+.ag .door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 36px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-decoration: none;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.ag .door:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-3px);
+}
+
+.ag .door h2 {
+  font-size: 44px;
+  margin: 0;
+}
+
+.ag .door p {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  max-width: 30em;
+}
+
+.ag .door .pill {
+  margin-top: 6px;
+}
+
+.ag .door-icons,
+.ag .door-qa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.ag .door-icons img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* A tiny question and answer, so the Data door shows a result, not a diagram. */
+.ag .door-qa {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ag .door-qa span {
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 9px 14px;
+  border-radius: 16px;
+}
+
+.ag .door-qa .q {
+  background: rgba(8, 10, 36, 0.55);
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom-left-radius: 6px;
+}
+
+.ag .door-qa .a {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b0f3a;
+  border-bottom-right-radius: 6px;
+  margin-left: 28px;
+}
+
+.ag .door-qa .a b {
+  font-weight: 700;
+}
+
+/* ---------- homepage track previews ---------- */
+.ag .track {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.ag .track.flip .track-copy {
+  order: 2;
+}
+
+.ag .track h2 {
+  font-size: 52px;
+}
+
+.ag .track h2 em {
+  display: block;
+}
+
+.ag .track-body {
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 22px 0 0;
+  max-width: 34em;
+}
+
+.ag .track-ctas {
+  justify-content: flex-start;
+}
+
+.ag .track-visual {
+  margin: 0;
+  min-height: 460px;
+}
+
+.ag .track-phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 48px 28px 0;
+  max-height: 520px;
+}
+
+.ag .track-phones .phone {
+  flex: 0 0 auto;
+  width: 30%;
+  max-width: 200px;
+  --r: 32px;
+  --b: 7px;
+}
+
+.ag .track-phones .tp1,
+.ag .track-phones .tp3 {
+  margin-top: 44px;
+}
+
+.ag .track-demo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+}
+
+.ag .track-demo > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ag .demo-q {
+  align-self: flex-start;
+  max-width: 90%;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 500;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border-bottom-left-radius: 6px;
+  background: rgba(8, 10, 36, 0.6);
+}
+
+.ag .demo-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ag .demo-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ag .demo-steps li.is-answer {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b0f3a;
+}
+
+.ag .demo-label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.ag .demo-text {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.ag .demo-steps li.is-answer .demo-text {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.ag .track-demo figcaption {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- inner pages built on the .ag system (e.g. /apps) ---------- */
+.ag .sec-h.page-intro {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.ag h1.page-title {
+  font-size: 64px;
+  white-space: normal;
+  max-width: none;
+  line-height: 1.05;
+  margin: 18px 0 0;
+}
+
+.ag .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.ag .chips span {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ag .custom-cta {
+  justify-content: flex-start;
+  margin-top: 36px;
+}
+
+.ag.apps-page {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 1280px) {
+  .ag h1.page-title { font-size: clamp(40px, 5vw, 56px); max-width: none; }
+}
+
+@media (max-width: 1100px) {
+  .ag .track { grid-template-columns: 1fr; gap: 36px; }
+  .ag .track.flip .track-copy { order: 0; }
+  .ag .track h2 { font-size: clamp(36px, 5vw, 48px); }
+}
+
+@media (max-width: 900px) {
+  .ag .doors { grid-template-columns: 1fr; max-width: 560px; }
+}
+
+@media (max-width: 600px) {
+  .ag .hero.fork { padding-bottom: 72px; }
+  .ag .doors { margin-top: 40px; gap: 14px; }
+  .ag .door { padding: 26px; border-radius: 26px; }
+  .ag .door h2 { font-size: 34px; }
+  .ag .door p { font-size: 15.5px; }
+  .ag .door-icons img { width: 48px; height: 48px; border-radius: 12px; }
+  .ag h1.page-title { font-size: 42px; }
+  .ag .track h2 { font-size: 34px; }
+  .ag .track-visual { min-height: 0; }
+  .ag .track-phones { gap: 10px; padding: 32px 14px 0; max-height: 380px; }
+  .ag .track-phones .phone { --r: 22px; --b: 5px; }
+  .ag .track-phones .tp1, .ag .track-phones .tp3 { margin-top: 28px; }
+  .ag .track-demo { padding: 24px; }
+  .ag .demo-q { font-size: 15.5px; }
+}
+
 #main:focus {
   outline: none;
 }
 
 .ag .pill.glass {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.16);
   box-shadow: none;
   color: #fff;
 }
 
 .hero-nav .navpill {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.16);
   box-shadow: none;
 }
 
@@ -1563,11 +1856,18 @@ a.ag-tag:hover,
   .ag .dock,
   .ag .panel,
   .navpill,
-  .bar-nav,
   .ag .mini span,
-  .ag .tag {
-    border-color: #fff;
-    border-width: 2px;
+  .ag .tag,
+  .ag .door,
+  .ag .chips span,
+  .ag .door-qa span,
+  .ag .demo-q,
+  .ag .demo-steps li {
+    border: 2px solid #fff;
+  }
+
+  .bar-nav {
+    border-bottom: 2px solid #fff;
   }
 
   .ag .note span,

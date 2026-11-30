@@ -5,6 +5,7 @@ import styles from '../app.module.css'
 export const metadata: Metadata = {
   title: 'Clubhouse Golf - Scott McMurray',
   description: 'A golf GPS and scorecard for iPhone. Live yardages, course maps, and voice scoring: say "bogey, two putts" and it is on the card.',
+  alternates: { canonical: '/apps/app5' },
 }
 
 export default function AppFivePage() {

@@ -19,13 +19,14 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Scott McMurray - App Developer',
-  description: 'Simple apps for a simpler life. Designed by Scott McMurray in Ohio. iOS apps and games for fitness, golf, and fun.',
-  keywords: ['Scott McMurray', 'Scotty McMurray', 'app developer', 'Ohio developer', 'TENFOLD', 'RADICAL RUSH', 'workout app', 'iOS games'],
+  metadataBase: new URL('https://scottymcmurray.com'),
+  title: 'Scott McMurray - Simple Apps, Smarter Data',
+  description: 'Designed by Scott McMurray in Ohio. Consumer apps, custom apps for businesses, and BI and AI systems that help companies get answers from their own data.',
+  keywords: ['Scott McMurray', 'Scotty McMurray', 'app developer', 'custom app development', 'Ohio developer', 'business intelligence', 'TENFOLD', 'RADICAL RUSH'],
   authors: [{ name: 'Scott McMurray' }],
   openGraph: {
-    title: 'Scott McMurray - Simple Apps for a Simpler Life',
-    description: 'Simple apps for a simpler life. Ohio-based developer creating iOS apps and games that simplify your day or make it more fun.',
+    title: 'Scott McMurray - Simple Apps, Smarter Data',
+    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
     url: 'https://scottymcmurray.com',
     siteName: 'Scott McMurray',
     locale: 'en_US',
@@ -39,9 +40,29 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Scott McMurray - Simple Apps for a Simpler Life',
-    description: 'Simple apps for a simpler life. iOS apps and games that simplify your day or make it more fun.',
+    title: 'Scott McMurray - Simple Apps, Smarter Data',
+    description: 'Consumer apps, custom apps for businesses, and BI and AI systems built by Scott McMurray in Ohio.',
   },
+}
+
+const personStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Scott McMurray',
+  url: 'https://scottymcmurray.com',
+  sameAs: ['https://www.linkedin.com/in/scottymcmurray/', 'https://github.com/spmcmurray'],
+  jobTitle: 'App Developer, Business Intelligence & AI',
+  knowsAbout: [
+    'Business Intelligence',
+    'AI Adoption',
+    'Power BI',
+    'Microsoft Fabric',
+    'Agentic AI',
+    'iOS App Development',
+    'Custom App Development',
+  ],
+  description:
+    'Ohio-based app developer and data and AI builder. Builds consumer iOS and web apps, custom apps for businesses, and BI and AI systems that help companies get answers from their own data.',
 }
 
 export default function RootLayout({
@@ -52,6 +73,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }}
+        />
         <Motion />
         <SiteChrome>{children}</SiteChrome>
       </body>
