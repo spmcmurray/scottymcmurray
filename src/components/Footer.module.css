@@ -18,6 +18,10 @@
   width: fit-content;
 }
 
+.brand :global(a.wordmark.signature img) {
+  height: 56px;
+}
+
 .brand p {
   font-size: 15px;
   color: rgba(255, 255, 255, 0.78);
