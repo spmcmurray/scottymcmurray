@@ -28,6 +28,55 @@
   margin-right: auto;
 }
 
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: var(--space-sm);
+}
+
+.guideLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: var(--space-md);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+
+.guideLink:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.guideKicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.guideTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.guideBody {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.guideCta {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
 .story {
   margin: var(--space-xl) 0;
   max-width: 720px;

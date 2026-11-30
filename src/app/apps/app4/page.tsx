@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   title: 'Nexus AI - Scott McMurray',
   description: 'ChatGPT, Claude, Gemini and Grok in one chat window.',
+  alternates: { canonical: '/apps/app4' },
 }
 
 export default function AppFourPage() {

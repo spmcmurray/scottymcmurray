@@ -7,11 +7,10 @@ import { useEffect, useId, useRef, useState } from 'react'
 type Variant = 'hero' | 'bar'
 
 const links = [
-  { href: '/#apps', label: 'Apps', key: 'apps' },
-  { href: '/experience', label: 'Experience', key: 'experience' },
+  { href: '/apps', label: 'Apps', key: 'apps' },
+  { href: '/data-ai', label: 'Data & AI', key: 'data' },
   { href: '/#about', label: 'About', key: 'about' },
-  { href: '/guides/ai-analyst-agent', label: 'Guide', key: 'guide' },
-  { href: '/support', label: 'Support', key: 'support' },
+  { href: '/support', label: 'Contact', key: 'contact' },
 ] as const
 
 function normalize(pathname: string) {
@@ -23,7 +22,7 @@ export default function SiteNav({ variant }: { variant: Variant }) {
   const pathname = normalize(usePathname() || '/')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [spot, setSpot] = useState<'home' | 'apps' | 'about' | ''>('home')
+  const [spot, setSpot] = useState<'about' | ''>('')
   const buttonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLElement>(null)
   const menuId = useId()
@@ -47,15 +46,12 @@ export default function SiteNav({ variant }: { variant: Variant }) {
       setSpot('')
       return
     }
-    const apps = document.getElementById('apps')
     const about = document.getElementById('about')
-    const skills = document.getElementById('skills')
+    const contact = document.getElementById('contact')
     const mark = () => {
       const y = window.scrollY + 96
-      let next: 'home' | 'apps' | 'about' | '' = 'home'
-      if (skills && y >= skills.offsetTop) next = ''
-      else if (about && y >= about.offsetTop) next = 'about'
-      else if (apps && y >= apps.offsetTop) next = 'apps'
+      let next: 'about' | '' = ''
+      if (about && y >= about.offsetTop && !(contact && y >= contact.offsetTop)) next = 'about'
       setSpot((value) => (value === next ? value : next))
     }
     mark()
@@ -91,14 +87,10 @@ export default function SiteNav({ variant }: { variant: Variant }) {
   }, [open])
 
   const current = (key: (typeof links)[number]['key']) => {
-    if (key === 'apps') {
-      if (pathname.startsWith('/apps')) return true
-      return pathname === '/' && (spot === 'home' || spot === 'apps')
-    }
-    if (key === 'experience') return pathname === '/experience'
+    if (key === 'apps') return pathname.startsWith('/apps')
+    if (key === 'data') return pathname.startsWith('/data-ai') || pathname.startsWith('/guides')
     if (key === 'about') return pathname === '/' && spot === 'about'
-    if (key === 'guide') return pathname.startsWith('/guides')
-    if (key === 'support') return pathname === '/support'
+    if (key === 'contact') return pathname === '/support'
     return false
   }
 

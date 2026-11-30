@@ -3,6 +3,16 @@
 Next.js 14 (App Router), static export (`output: 'export'`) deployed to GitHub Pages via
 `.github/workflows/nextjs.yml` on push to `main`. No server runtime at request time.
 
+## Site structure
+
+Two tracks, forked from the homepage:
+- **Apps** (`/apps`): consumer apps (individual pages under `/apps/appN`) plus custom iOS and web
+  apps for businesses. Copy lives in `src/content/apps.ts`.
+- **Data & AI** (`/data-ai`): the BI/AI story, the semantic layer demo, and the analyst agent
+  guide (`/guides/ai-analyst-agent`). Contact here stays soft ("let's talk"), no services list.
+
+`/experience` and `/work-with-me` are retired and redirect in the browser (`src/components/Redirect.tsx`).
+
 ## Design rules
 
 - **No borders on cards.** Cards get their visual separation from the page background purely
@@ -14,7 +24,7 @@ Next.js 14 (App Router), static export (`output: 'export'`) deployed to GitHub P
 
 ## Content rules
 
-- The `/experience` page deliberately keeps the employer anonymous: no company name, no revenue
+- The `/data-ai` page deliberately keeps the employer anonymous: no company name, no revenue
   figures, no internal program names. Generic descriptors like "complex
   manufacturing operations" are fine. Keep this in mind before adding new specifics there.
 

@@ -5,6 +5,7 @@ import styles from '../app.module.css'
 export const metadata: Metadata = {
   title: 'RADICAL RUSH - Scott McMurray',
   description: 'A Bop-It style reaction game for iPhone. Six gestures, one mistake, global leaderboards.',
+  alternates: { canonical: '/apps/app3' },
 }
 
 export default function AppThreePage() {
