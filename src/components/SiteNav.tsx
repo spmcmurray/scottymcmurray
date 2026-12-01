@@ -10,7 +10,7 @@ const links = [
   { href: '/apps', label: 'Apps', key: 'apps' },
   { href: '/data-ai', label: 'Data & AI', key: 'data' },
   { href: '/#about', label: 'About', key: 'about' },
-  { href: '/support', label: 'Contact', key: 'contact' },
+  { href: '/contact', label: 'Contact', key: 'contact' },
 ] as const
 
 function normalize(pathname: string) {
@@ -90,7 +90,7 @@ export default function SiteNav({ variant }: { variant: Variant }) {
     if (key === 'apps') return pathname.startsWith('/apps')
     if (key === 'data') return pathname.startsWith('/data-ai') || pathname.startsWith('/guides')
     if (key === 'about') return pathname === '/' && spot === 'about'
-    if (key === 'contact') return pathname === '/support'
+    if (key === 'contact') return pathname === '/contact'
     return false
   }
 
@@ -146,7 +146,7 @@ export default function SiteNav({ variant }: { variant: Variant }) {
             )
           })}
       </nav>
-      <Link href="/support" className="pill white touch">Get in touch</Link>
+      <Link href="/contact" className="pill white touch">Get in touch</Link>
     </header>
   )
 }

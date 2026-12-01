@@ -28,7 +28,7 @@ export default function AppFivePage() {
               and skip the typing: hold the mic and say how the hole went.
             </p>
             <div className={`${styles.buttons} animate-in animate-in-delay-3`}>
-              <a href="/support" className={styles.downloadButton}>Ask about early access</a>
+              <a href="/contact" className={styles.downloadButton}>Ask about early access</a>
               <a href="#features" className={styles.learnButton}>Learn More</a>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default function AppFivePage() {
           <p className={styles.supportText}>
             Clubhouse Golf is in beta. If you want to try it, or your home course has a hole drawn wrong, send me a note.
           </p>
-          <a href="/support" className={styles.supportButton}>Contact Me</a>
+          <a href="/contact" className={styles.supportButton}>Contact Me</a>
         </div>
       </section>
     </div>

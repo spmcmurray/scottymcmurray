@@ -102,7 +102,7 @@ export const about = {
     },
   ],
   stats: [
-    { number: '3', label: 'Apps built' },
+    { number: '5', label: 'Apps and web apps built' },
     { number: '100%', label: 'Self-Taught' },
     { number: '10+', label: 'Years in sales and BI' },
   ],
@@ -112,7 +112,7 @@ export const contactBand = {
   eyebrow: 'Get in Touch',
   titleLead: 'Questions about the apps?',
   titleEmphasis: 'Or just want to say hi?',
-  primary: { label: 'Contact me', href: '/support' },
+  primary: { label: 'Contact me', href: '/contact' },
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/scottymcmurray/' },
   github: { label: 'GitHub', href: 'https://github.com/spmcmurray' },
 } as const
