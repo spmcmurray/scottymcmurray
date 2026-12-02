@@ -20,9 +20,9 @@ export default function SupportPage() {
     <div className={`${styles.page} inner-wash`}>
       <section className={styles.hero}>
         <div className={styles.container}>
-          <h1 className={`${styles.title} animate-in`}>Contact</h1>
+          <h1 className={`${styles.title} animate-in`}>App Support</h1>
           <p className={`${styles.subtitle} animate-in animate-in-delay-1`}>
-            For app support or general inquiries.
+            Help with TENFOLD, RADICAL RUSH and Clubhouse Golf. For anything else, see my <a href="/contact">contact page</a>.
           </p>
         </div>
       </section>
@@ -32,8 +32,8 @@ export default function SupportPage() {
           <div className={styles.contactGrid}>
             <div className={styles.contactCard} data-rise data-lift>
               <div className={styles.contactIcon}><LineIcon name="mail" /></div>
-              <h2>Contact Me</h2>
-              <p>Questions, bug reports, feature requests, or just want to say hello?</p>
+              <h2>Email Support</h2>
+              <p>Bug reports, feature requests, or a question about one of the apps? I reply myself.</p>
               <a href="mailto:scottymcmurray@gmail.com" className={styles.contactLink}>
                 scottymcmurray@gmail.com
               </a>

@@ -21,13 +21,9 @@ export default function AppThreePage() {
               Miss one and the run is over.
             </p>
             <div className={`${styles.buttons} animate-in animate-in-delay-3`}>
-              <a href="#" className={styles.downloadButton}>
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M14.1667 1.66663H5.83333C4.91286 1.66663 4.16667 2.41282 4.16667 3.33329V16.6666C4.16667 17.5871 4.91286 18.3333 5.83333 18.3333H14.1667C15.0871 18.3333 15.8333 17.5871 15.8333 16.6666V3.33329C15.8333 2.41282 15.0871 1.66663 14.1667 1.66663Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  <path d="M10 15H10.0083" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                </svg>
-                Download on App Store
-              </a>
+              <span className={`${styles.downloadButton} ${styles.comingSoon}`} aria-disabled="true">
+                Coming soon to the App Store
+              </span>
               <a href="#features" className={styles.learnButton}>Learn More</a>
             </div>
           </div>

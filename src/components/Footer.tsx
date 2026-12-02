@@ -29,6 +29,7 @@ const columns = [
   {
     title: 'Connect',
     links: [
+      { label: 'Contact', href: '/contact' },
       { label: 'Email', href: 'mailto:scottymcmurray@gmail.com' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/scottymcmurray/', external: true },
       { label: 'GitHub', href: 'https://github.com/spmcmurray', external: true },

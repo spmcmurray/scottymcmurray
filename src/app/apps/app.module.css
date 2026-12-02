@@ -116,6 +116,13 @@
   color: #141a5c;
 }
 
+/* Not a link: an app that is not on the App Store yet. */
+.comingSoon {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: default;
+}
+
 .learnButton {
   background: rgba(255, 255, 255, 0.09);
   color: #fff;

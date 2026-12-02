@@ -4,7 +4,7 @@
 
 ## Apps
 - [Apps overview](https://scottymcmurray.com/apps/): Consumer apps built and shipped.
-- [TENFOLD](https://scottymcmurray.com/apps/app1/): A ten-minute, no-equipment workout app for iPhone, with training plans, streaks and a Strength Score.
+- [TENFOLD](https://scottymcmurray.com/apps/app1/): A ten-minute, no-equipment workout app for iPhone, with training plans, streaks and a Strength Score. On the App Store: https://apps.apple.com/us/app/tenfold-fitness/id6751054329
 - [RADICAL RUSH](https://scottymcmurray.com/apps/app3/): A Bop-It style reaction game for iPhone with six gestures and global leaderboards.
 - [Clubhouse Golf](https://scottymcmurray.com/apps/app5/): A golf GPS and scorecard for iPhone with voice scoring.
 
@@ -13,6 +13,7 @@
 - [Building an AI Analyst Agent](https://scottymcmurray.com/guides/ai-analyst-agent/): A practical guide to agentic analytics architecture: semantic layers, context layers, and querying them through an AI agent.
 
 ## Contact
-- [Contact](https://scottymcmurray.com/support/)
+- [Contact](https://scottymcmurray.com/contact/)
+- [App support](https://scottymcmurray.com/support/)
 - [LinkedIn](https://www.linkedin.com/in/scottymcmurray/)
 - [GitHub](https://github.com/spmcmurray)

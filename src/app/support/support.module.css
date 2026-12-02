@@ -30,6 +30,12 @@
   margin: 0 auto;
 }
 
+.subtitle a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .section {
   padding: var(--space-md) 0 var(--space-xl) 0;
 }
@@ -138,6 +144,43 @@
 
 .faq a:hover {
   color: #fff;
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.contactLinkGlass {
+  display: inline-block;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.85rem 1.4rem;
+  transition: transform 100ms ease-out;
+}
+
+.contactLinkGlass:hover {
+  text-decoration: none;
+}
+
+.contactLinkGlass:active {
+  transform: scale(0.97);
+}
+
+.helpNote {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-top: var(--space-lg);
+}
+
+.helpNote a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 @media (max-width: 768px) {
