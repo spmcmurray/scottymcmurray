@@ -1656,6 +1656,10 @@ a.ag-tag:hover,
   align-items: center;
 }
 
+.ag .eyebrow + .demo-plate {
+  margin-top: 24px;
+}
+
 .ag .demo-plate h2 {
   font-size: 52px;
   margin: 0;
@@ -1688,6 +1692,14 @@ a.ag-tag:hover,
 
 .ag .layer-cards li:last-child {
   background: rgba(255, 255, 255, 0.14);
+}
+
+.ag .layer-cards.flat li:last-child {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ag .uses-sub {
+  margin-top: 20px;
 }
 
 .ag .layer-n {

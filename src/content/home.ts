@@ -14,7 +14,7 @@ export const heroCopy = {
   headlineEmphasis: 'Smarter',
   /** Includes the trailing period. */
   headlineTail: 'data.',
-  lede: 'I build consumer apps and the BI and AI systems that help companies get answers from their own data.',
+  lede: 'I build consumer apps, and I help small businesses put AI to work on the jobs in front of them.',
 } as const
 
 export const signOff = 'Designed by Scott McMurray in Ohio'
@@ -31,7 +31,7 @@ export const doors = [
     key: 'data',
     href: '/data-ai',
     title: 'Data & AI',
-    body: 'See how a business can ask its own data a question in plain language, and get an answer it can trust.',
+    body: 'Practical AI for small businesses: one job at a time, on tools you already use, left running in your team’s hands.',
     cta: 'See the work',
   },
 ] as const
@@ -55,9 +55,9 @@ export const appsPreview = {
 /** Homepage preview of the Data & AI track: a frozen frame of the demo. */
 export const dataPreview = {
   eyebrow: 'Data & AI',
-  titleLead: 'Ask a business question.',
-  titleEmphasis: 'Get an answer you can trust.',
-  body: 'I build BI and AI systems that let anyone in a company ask a question in plain English. They know how the business talks and which numbers to trust, so the answer comes back straight, with its work shown.',
+  titleLead: 'Put AI to work',
+  titleEmphasis: 'in the business you already run.',
+  body: 'Answering customers, writing quotes, getting a straight answer from your own numbers. Here is one example: ask a question in plain English and get an answer back with its work shown, so you can check it.',
   example: {
     question: 'What’s our win rate on quotes over $50k this quarter?',
     steps: [
@@ -68,7 +68,7 @@ export const dataPreview = {
     caption: 'Simplified example, not real company data.',
   },
   primary: { label: 'Try the demo', href: '/data-ai#demo' },
-  secondary: { label: 'Read the story', href: '/data-ai' },
+  secondary: { label: 'See where AI helps', href: '/data-ai' },
 } as const
 
 export const about = {

@@ -8,8 +8,9 @@ Next.js 14 (App Router), static export (`output: 'export'`) deployed to GitHub P
 Two tracks, forked from the homepage:
 - **Apps** (`/apps`): consumer apps (individual pages under `/apps/appN`) and a "How I build"
   section. Copy lives in `src/content/apps.ts`.
-- **Data & AI** (`/data-ai`): the BI/AI story, the semantic layer demo, and the analyst agent
-  guide (`/guides/ai-analyst-agent`). Contact here stays soft ("let's talk"), no services list.
+- **Data & AI** (`/data-ai`): practical AI for small businesses (one job at a time, tools they
+  already use, left running in the team's hands), with the semantic layer demo as one example and
+  the analyst agent guide (`/guides/ai-analyst-agent`). Show examples of the work, not a services list. Contact here stays soft ("let's talk"), no services list.
 
 `/experience`, `/work-with-me` and `/landing` are retired and redirect in the browser (`src/components/Redirect.tsx`).
 
