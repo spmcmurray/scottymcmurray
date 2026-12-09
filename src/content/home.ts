@@ -38,9 +38,9 @@ export const doors = [
 
 /** Tiny example on the Data & AI door, taken from the semantic layer demo. */
 export const doorExample = {
-  question: 'Win rate on big quotes this quarter?',
-  answerStrong: '38%',
-  answerRest: ', up from 31%',
+  question: 'Who hasn’t paid us yet?',
+  answerStrong: '$8,400',
+  answerRest: ' overdue, 6 customers',
 } as const
 
 /** Homepage preview of the Apps track, shown below the doors. */
@@ -59,11 +59,11 @@ export const dataPreview = {
   titleEmphasis: 'in the business you already run.',
   body: 'Answering customers, writing quotes, getting a straight answer from your own numbers. Here is one example: ask a question in plain English and get an answer back with its work shown, so you can check it.',
   example: {
-    question: 'What’s our win rate on quotes over $50k this quarter?',
+    question: 'Which products actually made us money last month?',
     steps: [
-      { label: 'What it knows about your business', text: '“Win rate” only counts quotes that were won or lost, so stalled quotes don’t drag the number down.' },
-      { label: 'Which number it used', text: 'Sales win rate, quotes over $50,000, this quarter.' },
-      { label: 'Answer', text: '38% win rate, up from 31% last quarter.', isAnswer: true },
+      { label: 'What it knows about your business', text: '“Made money” means what’s left after the cost of the product and the card fees, not just the sale price.' },
+      { label: 'Which number it used', text: 'Profit per product, after product cost and payment fees, last month.' },
+      { label: 'Answer', text: 'Your top three sellers made 70% of the profit. Two popular items barely broke even.', isAnswer: true },
     ],
     caption: 'Simplified example, not real company data.',
   },
