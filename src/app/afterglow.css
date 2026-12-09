@@ -1623,14 +1623,6 @@ a.ag-tag:hover,
 }
 
 /* ---------- inner pages built on the .ag system (e.g. /apps) ---------- */
-.ag .intro-sec + .sec {
-  padding-top: 5rem;
-}
-
-@media (max-width: 600px) {
-  .ag .intro-sec + .sec { padding-top: 3.5rem; }
-}
-
 .ag .sec-h.page-intro {
   flex-direction: column;
   align-items: flex-start;
@@ -1683,10 +1675,6 @@ a.ag-tag:hover,
   align-items: center;
 }
 
-.ag .eyebrow + .demo-plate {
-  margin-top: 24px;
-}
-
 .ag .demo-plate h2 {
   font-size: 52px;
   margin: 0;
@@ -1719,14 +1707,6 @@ a.ag-tag:hover,
 
 .ag .layer-cards li:last-child {
   background: rgba(255, 255, 255, 0.14);
-}
-
-.ag .layer-cards.flat li:last-child {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.ag .uses-sub {
-  margin-top: 20px;
 }
 
 .ag .layer-n {

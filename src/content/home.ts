@@ -14,7 +14,7 @@ export const heroCopy = {
   headlineEmphasis: 'Smarter',
   /** Includes the trailing period. */
   headlineTail: 'data.',
-  lede: 'I build consumer apps, and I help small businesses put AI to work on the jobs in front of them.',
+  lede: 'I build consumer apps and the BI and AI systems that help companies get answers from their own data.',
 } as const
 
 export const signOff = 'Designed by Scott McMurray in Ohio'
@@ -31,16 +31,16 @@ export const doors = [
     key: 'data',
     href: '/data-ai',
     title: 'Data & AI',
-    body: 'Practical AI for small businesses: one job at a time, on tools you already use, left running in your team’s hands.',
+    body: 'See how a business can ask its own data a question in plain language, and get an answer it can trust.',
     cta: 'See the work',
   },
 ] as const
 
 /** Tiny example on the Data & AI door, taken from the semantic layer demo. */
 export const doorExample = {
-  question: 'Who hasn’t paid us yet?',
-  answerStrong: '$8,400',
-  answerRest: ' overdue, 6 customers',
+  question: 'Win rate on big quotes this quarter?',
+  answerStrong: '38%',
+  answerRest: ', up from 31%',
 } as const
 
 /** Homepage preview of the Apps track, shown below the doors. */
@@ -55,20 +55,20 @@ export const appsPreview = {
 /** Homepage preview of the Data & AI track: a frozen frame of the demo. */
 export const dataPreview = {
   eyebrow: 'Data & AI',
-  titleLead: 'Put AI to work',
-  titleEmphasis: 'in the business you already run.',
-  body: 'Answering customers, writing quotes, getting a straight answer from your own numbers. Here is one example: ask a question in plain English and get an answer back with its work shown, so you can check it.',
+  titleLead: 'Ask a business question.',
+  titleEmphasis: 'Get an answer you can trust.',
+  body: 'I build BI and AI systems that let anyone in a company ask a question in plain English. They know how the business talks and which numbers to trust, so the answer comes back straight, with its work shown.',
   example: {
-    question: 'Which products actually made us money last month?',
+    question: 'What’s our win rate on quotes over $50k this quarter?',
     steps: [
-      { label: 'What it knows about your business', text: '“Made money” means what’s left after the cost of the product and the card fees, not just the sale price.' },
-      { label: 'Which number it used', text: 'Profit per product, after product cost and payment fees, last month.' },
-      { label: 'Answer', text: 'Your top three sellers made 70% of the profit. Two popular items barely broke even.', isAnswer: true },
+      { label: 'What it knows about your business', text: '“Win rate” only counts quotes that were won or lost, so stalled quotes don’t drag the number down.' },
+      { label: 'Which number it used', text: 'Sales win rate, quotes over $50,000, this quarter.' },
+      { label: 'Answer', text: '38% win rate, up from 31% last quarter.', isAnswer: true },
     ],
     caption: 'Simplified example, not real company data.',
   },
   primary: { label: 'Try the demo', href: '/data-ai#demo' },
-  secondary: { label: 'See where AI helps', href: '/data-ai' },
+  secondary: { label: 'Read the story', href: '/data-ai' },
 } as const
 
 export const about = {

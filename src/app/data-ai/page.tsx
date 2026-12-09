@@ -2,27 +2,27 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowIcon } from '@/components/Icons'
 import SemanticLayerDemo from '@/components/SemanticLayerDemo'
-import { approach, background, dataContact, dataIntro, demoPlate, guide, tools, useCases } from '@/content/data-ai'
+import { background, dataContact, dataIntro, demoPlate, guide, layers, tools } from '@/content/data-ai'
 import { ogImage } from '@/content/og'
 
 export const metadata: Metadata = {
   title: 'Data & AI - Scott McMurray',
   description:
-    'Practical, hands-on AI for small businesses: one job at a time, built on the tools you already use, and left running in your team’s hands. Includes an interactive demo.',
+    'BI and AI systems that let people across a company ask questions in plain language and get answers from their own data, with an interactive semantic layer demo.',
   keywords: [
     'Scott McMurray',
-    'AI for small business',
-    'small business AI implementation',
-    'AI training',
-    'AI agents',
     'business intelligence',
+    'agentic analytics',
     'semantic layer',
+    'context layer',
     'AI analyst agent',
+    'data modeling',
+    'BI dashboards',
   ],
   openGraph: {
     title: 'Data & AI - Scott McMurray',
     description:
-      'Practical AI for small businesses, one job at a time, built on tools you already use. Try the demo.',
+      'BI and AI systems that answer plain-language business questions from a company’s own data. Try the semantic layer demo.',
     type: 'website',
     locale: 'en_US',
     images: [ogImage],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default function DataAiPage() {
   return (
     <div className="ag inner-wash data-page">
-      <section className="sec intro-sec" aria-labelledby="data-title">
+      <section className="sec" aria-labelledby="data-title">
         <div className="sec-h page-intro">
           <div>
             <p className="eyebrow">{dataIntro.eyebrow}</p>
@@ -47,30 +47,10 @@ export default function DataAiPage() {
           </div>
           <p className="sub">{dataIntro.sub}</p>
         </div>
-      </section>
 
-      <section className="sec" aria-labelledby="uses-title">
-        <p className="eyebrow">{useCases.eyebrow}</p>
-        <h2 id="uses-title">
-          {useCases.titleLead} <em>{useCases.titleEmphasis}</em>
-        </h2>
-        <p className="sub uses-sub">{useCases.sub}</p>
-        <ul className="layer-cards flat">
-          {useCases.items.map((item) => (
-            <li key={item.title}>
-              <span className="layer-n">{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="sec" aria-labelledby="demo-title">
-        <p className="eyebrow">{demoPlate.eyebrow}</p>
         <div className="plate demo-plate" data-bg="nexus" id="demo">
           <div className="phead">
-            <h2 id="demo-title">{demoPlate.title}</h2>
+            <h2>{demoPlate.title}</h2>
             <p>{demoPlate.body}</p>
           </div>
           <div className="demo-host">
@@ -79,13 +59,13 @@ export default function DataAiPage() {
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="approach-title">
-        <p className="eyebrow">{approach.eyebrow}</p>
-        <h2 id="approach-title">
-          {approach.titleLead} <em>{approach.titleEmphasis}</em>
+      <section className="sec" aria-labelledby="layers-title">
+        <p className="eyebrow">{layers.eyebrow}</p>
+        <h2 id="layers-title">
+          {layers.titleLead} <em>{layers.titleEmphasis}</em>
         </h2>
         <ol className="layer-cards">
-          {approach.columns.map((column) => (
+          {layers.columns.map((column) => (
             <li key={column.title}>
               <span className="layer-n">{column.label}</span>
               <h3>{column.title}</h3>

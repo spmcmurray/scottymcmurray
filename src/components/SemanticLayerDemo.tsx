@@ -16,40 +16,39 @@ type DemoQuestion = {
 
 const questions: DemoQuestion[] = [
   {
-    department: 'Profit',
-    icon: 'chart',
-    question: 'Which products actually made us money last month?',
-    context:
-      '"Made money" means what’s left after the cost of the product and the card fees, not just the sale price.',
-    semantic: 'Profit per product, after product cost and payment fees, last month.',
-    answer: 'Your top three sellers made 70% of the profit. Two popular items barely broke even once fees came out.',
-  },
-  {
-    department: 'Cash',
-    icon: 'clipboard',
-    question: 'Who hasn’t paid us yet, and how late are they?',
-    context:
-      '"Late" means past the due date on the invoice, not just unpaid. Invoices sent this week don’t count yet.',
-    semantic: 'Unpaid invoices past their due date, by customer, oldest first.',
-    answer: '$8,400 is overdue across six customers. Two of them make up $6,100, and both are more than 30 days late.',
-  },
-  {
-    department: 'Customers',
-    icon: 'person',
-    question: 'Which regular customers haven’t been back in a while?',
-    context:
-      '"Regular" means someone who bought at least four times last year. "A while" is twice their usual gap between visits.',
-    semantic: 'Repeat customers past twice their normal time between orders.',
-    answer: '23 regulars are overdue for a visit. Together they spent about $14,000 with you last year.',
-  },
-  {
-    department: 'Marketing',
+    department: 'Sales',
     icon: 'target',
-    question: 'Which ads brought in paying customers this quarter?',
+    question: "What's our win rate on quotes over $50k this quarter?",
     context:
-      '"Paying customer" means someone who bought, not someone who clicked. Each sale is credited to the ad they came from.',
-    semantic: 'New paying customers and revenue, by ad, this quarter.',
-    answer: 'Search ads brought in 41 paying customers at about $18 each. Social ads got lots of clicks but only 6 sales.',
+      '"Win rate" only counts quotes that were won or lost, so stalled quotes don’t quietly drag the number down.',
+    semantic: 'Sales win rate, quotes over $50,000, this quarter.',
+    answer: '38% win rate on quotes over $50k this quarter, up from 31% last quarter.',
+  },
+  {
+    department: 'Operations',
+    icon: 'clipboard',
+    question: 'Which warehouse has the worst on-time delivery this month?',
+    context:
+      '"On-time" means delivered inside the customer’s requested window, not just shipped on schedule.',
+    semantic: 'On-time delivery rate, by warehouse, this month.',
+    answer: 'The Central warehouse, at 81% on-time, against a company average of 94%.',
+  },
+  {
+    department: 'Finance',
+    icon: 'chart',
+    question: "What's our gross margin trend by region this year?",
+    context:
+      '"Gross margin" is what’s left of each sale after its cost, worked out on every invoice line, not estimated per order.',
+    semantic: 'Gross margin, by region, month by month this year.',
+    answer: 'Up in the Northeast and Midwest. Down two points in the Southeast, mostly from higher freight costs.',
+  },
+  {
+    department: 'HR',
+    icon: 'person',
+    question: 'How is retention looking for employees hired in the last 2 years?',
+    context: '"Retention" means people still here out of everyone hired in that window, leaving out seasonal and temp roles.',
+    semantic: 'Employee retention, people hired in the last 24 months.',
+    answer: '86% retention for that cohort, 4 points above the 3-year average.',
   },
 ]
 
