@@ -318,24 +318,40 @@
   overflow-x: clip;
 }
 
-/* Inner pages share the satin plate, with a fine film grain over the whole
-   page. The plate stops after the top band, fading into the navy so there is
-   no hard edge, and long text sits on the solid navy. */
+/* Inner pages share the satin plate. It stops after the top band, fading
+   into the navy so there is no hard edge, and long text sits on the solid
+   navy. A fine film grain sits on the band only (::before, under the
+   content), so the translucent cards further down stay clean. */
 .inner-wash {
+  position: relative;
+  isolation: isolate;
   background-color: #070a2e;
-  background-image: url('/afterglow/grain.png'), linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%), linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
-  background-image: url('/afterglow/grain.png'), linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%), url('/afterglow/bg/hero.jpg'), linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
-  background-image: url('/afterglow/grain.png'),
-    linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%),
+  background-image: linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%), linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
+  background-image: linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%), url('/afterglow/bg/hero.jpg'), linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
+  background-image: linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%),
     image-set(
       url('/afterglow/bg/hero.avif') type('image/avif'),
       url('/afterglow/bg/hero.webp') type('image/webp'),
       url('/afterglow/bg/hero.jpg') type('image/jpeg')
     ),
     linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
-  background-position: top left, top center, top center, top center;
-  background-size: 160px 160px, 100% 28rem, 100% 28rem, 100% 28rem;
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 28rem;
+}
+
+.inner-wash::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28rem;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/afterglow/grain.png') repeat top left / 160px 160px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 .ag .stage {
