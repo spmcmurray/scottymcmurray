@@ -318,24 +318,24 @@
   overflow-x: clip;
 }
 
-/* Inner pages: soft color glows that fade into the navy (no hard edge), with
-   a fine film grain over everything. Glows are sized and placed in rem from
-   the top so they stay put however long the page is. Radial gradients only,
-   no live blur or SVG filter. */
+/* Inner pages share the satin plate, with a fine film grain over the whole
+   page. The plate stops after the top band, fading into the navy so there is
+   no hard edge, and long text sits on the solid navy. */
 .inner-wash {
   background-color: #070a2e;
-  background-image:
-    url('/afterglow/grain.png'),
-    radial-gradient(min(44rem, 96vw) min(34rem, 74vw) at -6% -4%, rgba(90, 43, 255, 0.78), rgba(90, 43, 255, 0) 70%),
-    radial-gradient(min(40rem, 88vw) min(30rem, 66vw) at 106% 6%, rgba(255, 45, 143, 0.66), rgba(255, 45, 143, 0) 70%),
-    radial-gradient(min(34rem, 74vw) min(26rem, 57vw) at 70% 30rem, rgba(255, 122, 77, 0.4), rgba(255, 122, 77, 0) 70%),
-    radial-gradient(min(36rem, 79vw) min(28rem, 61vw) at -10% 34rem, rgba(31, 77, 255, 0.55), rgba(31, 77, 255, 0) 70%),
-    radial-gradient(min(38rem, 83vw) min(30rem, 66vw) at 110% 90rem, rgba(40, 170, 190, 0.36), rgba(40, 170, 190, 0) 70%),
-    radial-gradient(min(38rem, 83vw) min(30rem, 66vw) at -10% 150rem, rgba(90, 43, 255, 0.4), rgba(90, 43, 255, 0) 70%),
-    radial-gradient(min(38rem, 83vw) min(30rem, 66vw) at 110% 210rem, rgba(255, 45, 143, 0.32), rgba(255, 45, 143, 0) 70%),
-    radial-gradient(min(38rem, 83vw) min(30rem, 66vw) at -10% 270rem, rgba(255, 122, 77, 0.3), rgba(255, 122, 77, 0) 70%);
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-  background-size: 160px 160px, auto, auto, auto, auto, auto, auto, auto, auto;
+  background-image: url('/afterglow/grain.png'), linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%), linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
+  background-image: url('/afterglow/grain.png'), linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%), url('/afterglow/bg/hero.jpg'), linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
+  background-image: url('/afterglow/grain.png'),
+    linear-gradient(to bottom, rgba(7, 10, 46, 0) 55%, #070a2e 100%),
+    image-set(
+      url('/afterglow/bg/hero.avif') type('image/avif'),
+      url('/afterglow/bg/hero.webp') type('image/webp'),
+      url('/afterglow/bg/hero.jpg') type('image/jpeg')
+    ),
+    linear-gradient(160deg, #1f4dff 0%, #5a2bff 34%, #ff2d8f 70%, #ff7a4d 100%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-position: top left, top center, top center, top center;
+  background-size: 160px 160px, 100% 28rem, 100% 28rem, 100% 28rem;
 }
 
 .ag .stage {
