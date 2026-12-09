@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default function DataAiPage() {
   return (
     <div className="ag inner-wash data-page">
-      <section className="sec" aria-labelledby="data-title">
+      <section className="sec intro-sec" aria-labelledby="data-title">
         <div className="sec-h page-intro">
           <div>
             <p className="eyebrow">{dataIntro.eyebrow}</p>
